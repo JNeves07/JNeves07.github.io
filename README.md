@@ -15,7 +15,7 @@ O kit de perfil [`linkedin-kit.pdf`](linkedin-kit.pdf) reúne headline, seção 
 - **GitHub Actions** — testes, checagem do HTML versionado e upload do site como artifact.
 - **`unittest`** — testes embutidos na biblioteca padrão, sem `pip install`.
 
-Stack apresentada no portfólio: **PHP/Laravel, C#, Python, Docker, APIs, IoT, MySQL e .NET**.
+Stack apresentada no portfólio: **PHP/Laravel, Python/FastAPI, C#/.NET, Docker, APIs REST, PostgreSQL, MySQL e acessibilidade**.
 
 ## Pré-requisitos
 
@@ -37,6 +37,9 @@ Stack apresentada no portfólio: **PHP/Laravel, C#, Python, Docker, APIs, IoT, M
 │   └── test_build.py              # Testes unittest do gerador
 ├── build.py                       # CLI que gera index.html na raiz
 ├── index.html                     # Site versionado, servido pelo GitHub Pages
+├── og-image.png                   # Imagem de compartilhamento (1200 × 630 px)
+├── robots.txt                     # Indexação e referência ao sitemap
+├── sitemap.xml                    # URLs publicadas no GitHub Pages
 ├── curriculo-joao-marcelo.pdf     # Currículo (preservado)
 ├── linkedin-kit.pdf               # Kit de perfil para copiar no LinkedIn
 ├── linkedin-kit.txt               # Mesmo conteúdo em texto puro
@@ -98,6 +101,12 @@ python -m http.server 8000
 
 Acesse <http://localhost:8000>. O nome da pasta não importa: o servidor serve `index.html` e o PDF a partir da raiz.
 
+## SEO e acessibilidade
+
+O template inclui título e descrição únicos, `canonical`, Open Graph, Twitter Card, `theme-color`, favicon em SVG e JSON-LD do tipo `Person`. A raiz do repositório publica `robots.txt`, `sitemap.xml` e a imagem `og-image.png` usada no compartilhamento.
+
+A página usa HTML semântico, link para pular ao conteúdo, foco visível, contraste adequado e respeito a `prefers-reduced-motion`, sem depender de JavaScript para navegar.
+
 ## Kit LinkedIn
 
 O kit reúne os textos do perfil profissional em um PDF A4 de oito páginas, com blocos prontos para copiar e links clicáveis:
@@ -114,7 +123,7 @@ Todo o conteúdo parte do currículo e dos repositórios públicos. Datas, vínc
 python -m unittest discover -s tests -v
 ```
 
-A suíte verifica que o HTML gerado contém nome, seções, tecnologias, link do currículo e links dos repositórios, que o `index.html` versionado está idempotente, que dados inválidos e JSON corrompido geram erros amigáveis e que placeholders ausentes são reportados.
+A suíte verifica que o HTML gerado contém nome, seções, projetos, tecnologias, link do currículo e links dos repositórios, que o `index.html` versionado está idempotente, que dados inválidos e JSON corrompido geram erros amigáveis, que placeholders ausentes são reportados e que `robots.txt`, `sitemap.xml` e `og-image.png` estão presentes.
 
 ## CI
 

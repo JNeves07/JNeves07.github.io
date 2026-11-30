@@ -83,6 +83,13 @@ def _text(parent: dict[str, Any], key: str, errors: list[str], path: str) -> Non
         errors.append(f"{path}.{key} deve ser um texto não vazio")
 
 
+def _optional_url(parent: dict[str, Any], key: str, errors: list[str], path: str) -> None:
+    """Valida uma URL opcional, quando presente."""
+    value = parent.get(key)
+    if value not in (None, "") and not _is_url(value):
+        errors.append(f"{path}.{key} deve ser uma URL http(s) ou mailto:")
+
+
 def _mapping(parent: dict[str, Any], key: str, errors: list[str], path: str) -> dict[str, Any] | None:
     """Valida um objeto obrigatório dentro de outro objeto."""
     value = parent.get(key)
@@ -116,10 +123,17 @@ def validate_data(data: dict[str, Any]) -> list[str]:
     if site:
         _text(site, "title", errors, "site")
         _text(site, "description", errors, "site")
+        for key in ("canonical", "og_image"):
+            _optional_url(site, key, errors, "site")
+
+    hero = _mapping(data, "hero", errors, "dados")
+    if hero:
+        for key in ("eyebrow", "title_line1", "title_line2", "support"):
+            _text(hero, key, errors, "hero")
 
     owner = _mapping(data, "owner", errors, "dados")
     if owner:
-        for key in ("name", "short_name", "role", "lead"):
+        for key in ("name", "short_name", "role", "lead", "availability", "location"):
             _text(owner, key, errors, "owner")
         if not _is_resume(owner.get("resume")):
             errors.append("owner.resume deve ser um PDF relativo ou URL http(s)")
@@ -147,32 +161,61 @@ def validate_data(data: dict[str, Any]) -> list[str]:
         if not _is_url(item.get("href"), allow_anchor=True):
             errors.append(f"{path}.href deve ser uma âncora ou URL http(s)")
 
+    for index, item in enumerate(_items(data, "stats", errors, "dados")):
+        path = f"stats[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{path} deve ser um objeto")
+            continue
+        _text(item, "value", errors, path)
+        _text(item, "label", errors, path)
+
+    for index, item in enumerate(_items(data, "capabilities", errors, "dados")):
+        path = f"capabilities[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{path} deve ser um objeto")
+            continue
+        for key in ("number", "title", "text"):
+            _text(item, key, errors, path)
+        _text_list(item, "tags", errors, path)
+
     projects = _items(data, "projects", errors, "dados")
     for index, item in enumerate(projects):
         path = f"projects[{index}]"
         if not isinstance(item, dict):
             errors.append(f"{path} deve ser um objeto")
             continue
-        for key in ("name", "description", "link_label"):
+        for key in ("name", "kicker", "description", "link_label"):
             _text(item, key, errors, path)
         if not _is_url(item.get("url")):
             errors.append(f"{path}.url deve ser uma URL http(s)")
+        _optional_url(item, "repo_url", errors, path)
+        _text_list(item, "tags", errors, path)
+        if not isinstance(item.get("featured"), bool):
+            errors.append(f"{path}.featured deve ser booleano")
 
     if not _is_url(data.get("repositories_url")):
         errors.append("repositories_url deve ser uma URL http(s)")
 
-    technologies = _items(data, "technologies", errors, "dados")
-    for index, item in enumerate(technologies):
+    for index, item in enumerate(_items(data, "technologies", errors, "dados")):
         path = f"technologies[{index}]"
         if not isinstance(item, dict):
             errors.append(f"{path} deve ser um objeto")
             continue
         _text(item, "category", errors, path)
-        _text(item, "items", errors, path)
+        _text_list(item, "items", errors, path)
+
+    for index, item in enumerate(_items(data, "process", errors, "dados")):
+        path = f"process[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{path} deve ser um objeto")
+            continue
+        for key in ("step", "title", "text"):
+            _text(item, key, errors, path)
 
     about = _mapping(data, "about", errors, "dados")
     if about:
         _text_list(about, "paragraphs", errors, "about")
+        _text_list(about, "principles", errors, "about")
 
     experience = data.get("experience")
     if not isinstance(experience, list):
@@ -228,20 +271,22 @@ def validate_data(data: dict[str, Any]) -> list[str]:
 def render_nav(items: list[dict[str, Any]]) -> str:
     """Renderiza os links de navegação."""
     return "\n".join(
-        f'      <a href="{escape(item["href"])}">{escape(item["label"])}</a>'
+        f'        <a href="{escape(item["href"])}">{escape(item["label"])}</a>'
         for item in items
     )
 
 
 def render_hero_links(links: dict[str, Any]) -> str:
-    """Renderiza GitHub, LinkedIn e e-mail do cabeçalho."""
+    """Renderiza GitHub, LinkedIn, e-mail e WhatsApp do cabeçalho."""
     labels = (
         ("GitHub", "github"),
         ("LinkedIn", "linkedin"),
         ("E-mail", "email"),
+        ("WhatsApp", "whatsapp"),
     )
     return "\n".join(
-        f'        <a href="{escape(links[key])}">{escape(label)}</a>'
+        f'          <li><a href="{escape(links[key])}">{escape(label)} '
+        '<span aria-hidden="true">&#8599;</span></a></li>'
         for label, key in labels
     )
 
@@ -252,45 +297,144 @@ def render_api_card(card: dict[str, Any]) -> str:
     formacao = ", ".join(f'"{escape(item)}"' for item in card["formacao"])
     return "\n".join(
         (
-            '<span class="k">GET</span> <b>/joao</b>',
-            f'<span class="ok">{escape(card["status"])}</span>',
-            "{",
-            f'  <span class="k">"cargo"</span>: "{escape(card["cargo"])}",',
-            f'  <span class="k">"onde"</span>: "{escape(card["onde"])}",',
-            f'  <span class="k">"stack"</span>: [{stack}],',
-            f'  <span class="k">"formacao"</span>: [{formacao}],',
-            f'  <span class="k">"status"</span>: "{escape(card["status_value"])}"',
-            "}",
+            '          <div class="terminal-bar" aria-hidden="true">',
+            '            <span></span><span></span><span></span>',
+            "          </div>",
+            '          <pre class="terminal-code"><code>'
+            '<span class="k">GET</span> <b>/joao</b>\n'
+            f'<span class="ok">{escape(card["status"])}</span>\n'
+            "{\n"
+            f'  <span class="k">"cargo"</span>: "{escape(card["cargo"])}",\n'
+            f'  <span class="k">"onde"</span>: "{escape(card["onde"])}",\n'
+            f'  <span class="k">"stack"</span>: [{stack}],\n'
+            f'  <span class="k">"formacao"</span>: [{formacao}],\n'
+            f'  <span class="k">"status"</span>: "{escape(card["status_value"])}"\n'
+            "}</code></pre>",
         )
     )
 
 
-def render_projects(projects: list[dict[str, Any]]) -> str:
-    """Renderiza a lista de projetos."""
+def render_stats(items: list[dict[str, Any]]) -> str:
+    """Renderiza a faixa de métricas."""
     return "\n".join(
-        "  "
-        + f'<div class="proj"><h3>{escape(item["name"])}</h3>'
-        + f'<p>{escape(item["description"])}</p>'
-        + f'<a class="go" href="{escape(item["url"])}">{escape(item["link_label"])}</a></div>'
-        for item in projects
+        f'        <div class="stat"><strong>{escape(item["value"])}</strong>'
+        f'<span>{escape(item["label"])}</span></div>'
+        for item in items
     )
 
 
-def render_tech_rows(technologies: list[dict[str, Any]]) -> str:
-    """Renderiza a tabela de tecnologias."""
+def render_tags(tags: list[str], class_name: str = "tags") -> str:
+    """Renderiza uma lista de tags."""
+    return (
+        f'<ul class="{class_name}">'
+        + "".join(f"<li>{escape(tag)}</li>" for tag in tags)
+        + "</ul>"
+    )
+
+
+def render_capabilities(items: list[dict[str, Any]]) -> str:
+    """Renderiza os cartões de serviços/capacidades."""
+    cards = []
+    for item in items:
+        cards.append(
+            "\n".join(
+                (
+                    '        <article class="capability">',
+                    f'          <span class="capability-number">{escape(item["number"])}</span>',
+                    f'          <h3>{escape(item["title"])}</h3>',
+                    f'          <p>{escape(item["text"])}</p>',
+                    f'          {render_tags(item["tags"])}',
+                    "        </article>",
+                )
+            )
+        )
+    return "\n".join(cards)
+
+
+def render_project_card(item: dict[str, Any], index: int) -> str:
+    """Renderiza um cartão de projeto."""
+    featured = " is-featured" if item["featured"] else ""
+    metric = (
+        f'<span class="project-metric">{escape(item["metric"])}</span>'
+        if item.get("metric")
+        else ""
+    )
+    repo = item.get("repo_url")
+    repo_link = (
+        f'<a class="project-link muted" href="{escape(repo)}">Código</a>'
+        if repo and repo != item["url"]
+        else ""
+    )
     return "\n".join(
-        f'    <dt>{escape(item["category"])}</dt><dd>{escape(item["items"])}</dd>'
-        for item in technologies
+        (
+            f'        <article class="project{featured}">',
+            '          <div class="project-top">',
+            f'            <span class="project-index">{index:02d}</span>',
+            f"            {metric}",
+            "          </div>",
+            f'          <p class="project-kicker">{escape(item["kicker"])}</p>',
+            f'          <h3>{escape(item["name"])}</h3>',
+            f'          <p class="project-text">{escape(item["description"])}</p>',
+            f'          {render_tags(item["tags"], "tags project-tags")}',
+            '          <div class="project-links">',
+            f'            <a class="project-link" href="{escape(item["url"])}">{escape(item["link_label"])} <span aria-hidden="true">&#8599;</span></a>',
+            f"            {repo_link}",
+            "          </div>",
+            "        </article>",
+        )
+    )
+
+
+def render_projects(items: list[dict[str, Any]], *, featured: bool, start: int = 1) -> str:
+    """Renderiza os projetos em destaque ou a lista complementar."""
+    selected = [item for item in items if item["featured"] is featured]
+    return "\n".join(
+        render_project_card(item, index)
+        for index, item in enumerate(selected, start)
+    )
+
+
+def render_tech_groups(items: list[dict[str, Any]]) -> str:
+    """Renderiza os grupos de tecnologias."""
+    groups = []
+    for item in items:
+        groups.append(
+            "\n".join(
+                (
+                    '        <div class="tech-group">',
+                    f'          <h3>{escape(item["category"])}</h3>',
+                    f'          {render_tags(item["items"], "pills")}',
+                    "        </div>",
+                )
+            )
+        )
+    return "\n".join(groups)
+
+
+def render_process(items: list[dict[str, Any]]) -> str:
+    """Renderiza as etapas de trabalho."""
+    return "\n".join(
+        "\n".join(
+            (
+                '        <li class="step">',
+                f'          <span class="step-number">{escape(item["step"])}</span>',
+                f'          <h3>{escape(item["title"])}</h3>',
+                f'          <p>{escape(item["text"])}</p>',
+                "        </li>",
+            )
+        )
+        for item in items
     )
 
 
 def render_paragraphs(paragraphs: list[str]) -> str:
-    """Renderiza parágrafos, destacando o primeiro como no layout original."""
-    lines = []
-    for index, text in enumerate(paragraphs):
-        style = ' style="color:var(--muted)"' if index else ""
-        lines.append(f"    <p{style}>{escape(text)}</p>")
-    return "\n".join(lines)
+    """Renderiza parágrafos do texto de apresentação."""
+    return "\n".join(f"        <p>{escape(text)}</p>" for text in paragraphs)
+
+
+def render_principles(items: list[str]) -> str:
+    """Renderiza a lista de princípios de trabalho."""
+    return "\n".join(f"          <li>{escape(item)}</li>" for item in items)
 
 
 def render_experience(items: list[dict[str, Any]]) -> str:
@@ -298,18 +442,18 @@ def render_experience(items: list[dict[str, Any]]) -> str:
     blocks = []
     for item in items:
         highlights = "\n".join(
-            f"        <li>{escape(text)}</li>" for text in item["highlights"]
+            f"            <li>{escape(text)}</li>" for text in item["highlights"]
         )
         blocks.append(
             "\n".join(
                 (
-                    '    <div class="item">',
-                    f'      <h3>{escape(item["title"])}</h3>',
-                    f'      <div class="meta">{escape(item["meta"])}</div>',
-                    "      <ul>",
+                    '        <div class="timeline-item">',
+                    f'          <h3>{escape(item["title"])}</h3>',
+                    f'          <div class="meta">{escape(item["meta"])}</div>',
+                    "          <ul>",
                     highlights,
-                    "      </ul>",
-                    "    </div>",
+                    "          </ul>",
+                    "        </div>",
                 )
             )
         )
@@ -321,10 +465,10 @@ def render_education(items: list[dict[str, Any]]) -> str:
     return "\n".join(
         "\n".join(
             (
-                '    <div class="item">',
-                f'      <h3>{escape(item["title"])}</h3>',
-                f'      <div class="meta">{escape(item["meta"])}</div>',
-                "    </div>",
+                '        <div class="education-item">',
+                f'          <h3>{escape(item["title"])}</h3>',
+                f'          <div class="meta">{escape(item["meta"])}</div>',
+                "        </div>",
             )
         )
         for item in items
@@ -332,12 +476,48 @@ def render_education(items: list[dict[str, Any]]) -> str:
 
 
 def render_contacts(items: list[dict[str, Any]]) -> str:
-    """Renderiza a lista de contatos."""
+    """Renderiza a lista de contatos como cartões."""
     return "\n".join(
-        f'    <li><a href="{escape(item["url"])}" aria-label="{escape(item["label"])}">'
-        f'{escape(item["text"])}</a></li>'
+        f'        <a class="contact-card" href="{escape(item["url"])}">'
+        f'<span>{escape(item["label"])}</span><strong>{escape(item["text"])}</strong></a>'
         for item in items
     )
+
+
+def render_json_ld(data: dict[str, Any]) -> str:
+    """Gera o JSON-LD da pessoa para mecanismos de busca."""
+    owner = data["owner"]
+    site = data["site"]
+    parts = [part.strip() for part in owner["location"].split(",")]
+    address = {"@type": "PostalAddress"}
+    if len(parts) >= 3:
+        address.update(
+            {"addressLocality": parts[0], "addressRegion": parts[1], "addressCountry": parts[2]}
+        )
+    else:
+        address["addressLocality"] = owner["location"]
+
+    knows = []
+    for group in data["technologies"]:
+        for item in group["items"]:
+            if item not in knows:
+                knows.append(item)
+
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": owner["name"],
+        "jobTitle": owner["role"],
+        "description": site["description"],
+        "url": site.get("canonical", ""),
+        "email": owner["links"]["email"].removeprefix("mailto:"),
+        "address": address,
+        "sameAs": [owner["links"]["github"], owner["links"]["linkedin"]],
+        "worksFor": {"@type": "Organization", "name": owner["api_card"]["onde"]},
+        "knowsAbout": knows,
+    }
+    text = json.dumps(payload, ensure_ascii=False, indent=2)
+    return text.replace("</", "<\\/")
 
 
 def render(data: dict[str, Any], template: str) -> str:
@@ -349,23 +529,42 @@ def render(data: dict[str, Any], template: str) -> str:
 
     owner = data["owner"]
     site = data["site"]
+    hero = data["hero"]
     values = {
         "language": escape(site.get("language", "pt-BR")),
         "title": escape(site["title"]),
         "description": escape(site["description"]),
         "keywords": escape(site.get("keywords", "Portfólio, Python, PHP")),
+        "canonical": escape(site.get("canonical", "")),
+        "og_image": escape(site.get("og_image", "")),
+        "theme_color": escape(site.get("theme_color", "#071026")),
         "brand": escape(owner["short_name"]),
         "name": escape(owner["name"]),
         "role": escape(owner["role"]),
         "lead": escape(owner["lead"]),
+        "availability": escape(owner["availability"]),
+        "location": escape(owner["location"]),
         "resume": escape(owner["resume"]),
+        "hero_eyebrow": escape(hero["eyebrow"]),
+        "hero_line1": escape(hero["title_line1"]),
+        "hero_line2": escape(hero["title_line2"]),
+        "hero_support": escape(hero["support"]),
         "nav_links": render_nav(data["nav"]),
         "hero_links": render_hero_links(owner["links"]),
         "api_card": render_api_card(owner["api_card"]),
-        "projects": render_projects(data["projects"]),
+        "stats": render_stats(data["stats"]),
+        "capabilities": render_capabilities(data["capabilities"]),
+        "featured_projects": render_projects(data["projects"], featured=True),
+        "more_projects": render_projects(
+            data["projects"],
+            featured=False,
+            start=sum(1 for item in data["projects"] if item["featured"]) + 1,
+        ),
         "repositories_url": escape(data["repositories_url"]),
-        "tech_rows": render_tech_rows(data["technologies"]),
+        "tech_groups": render_tech_groups(data["technologies"]),
+        "process": render_process(data["process"]),
         "about": render_paragraphs(data["about"]["paragraphs"]),
+        "principles": render_principles(data["about"]["principles"]),
         "experience": render_experience(data["experience"]),
         "education": render_education(data["education"]),
         "languages": escape(data["languages"]),
@@ -373,6 +572,7 @@ def render(data: dict[str, Any], template: str) -> str:
         "contacts": render_contacts(data["contact"]["items"]),
         "year": escape(data["footer"]["year"]),
         "footer_name": escape(data["footer"]["name"]),
+        "json_ld": render_json_ld(data),
     }
 
     try:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -32,9 +33,11 @@ class BuildTests(unittest.TestCase):
 
         expected = (
             "João Marcelo Neves de Lima",
+            'id="servicos"',
             'id="projetos"',
             'id="tecnologias"',
             'id="sobre"',
+            'id="processo"',
             'id="contato"',
             "PHP",
             "Laravel",
@@ -45,16 +48,40 @@ class BuildTests(unittest.TestCase):
             "IoT",
             "MySQL",
             ".NET",
+            "Juris-Lab",
+            "VariantScope",
+            "UniApp-StudyHub",
             'href="curriculo-joao-marcelo.pdf"',
             "https://github.com/JNeves07",
             'name="viewport" content="width=device-width, initial-scale=1"',
+            'property="og:image"',
+            'rel="canonical"',
             "Pular para o conteúdo",
         )
         for needle in expected:
             self.assertIn(needle, html_text)
 
+        self.assertNotIn("SQL-Lab", html_text)
         self.assertNotIn("$", html_text)
         self.assertNotIn("EDITE:", html_text)
+
+        match = re.search(
+            r'<script type="application/ld\+json">(.*?)</script>',
+            html_text,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(match)
+        payload = json.loads(match.group(1))
+        self.assertEqual(payload["@type"], "Person")
+        self.assertEqual(payload["name"], "João Marcelo Neves de Lima")
+
+    def test_seo_files_are_present(self) -> None:
+        robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+
+        self.assertIn("Sitemap: https://jneves07.github.io/sitemap.xml", robots)
+        self.assertIn("<loc>https://jneves07.github.io/</loc>", sitemap)
+        self.assertTrue((ROOT / "og-image.png").is_file())
 
     def test_committed_index_is_up_to_date(self) -> None:
         site_build.build(output_path=self.output)
