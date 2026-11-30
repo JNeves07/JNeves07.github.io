@@ -4,6 +4,8 @@ Portfólio estático de **João Marcelo Neves de Lima**, engenheiro de software 
 
 O currículo [`curriculo-joao-marcelo.pdf`](curriculo-joao-marcelo.pdf) faz parte do site e é mantido sem alterações pelo gerador.
 
+O kit de perfil [`linkedin-kit.pdf`](linkedin-kit.pdf) reúne headline, seção Sobre, experiência, formação, certificados, projetos, competências, destaques, checklist e modelos de mensagens prontos para copiar no LinkedIn. A versão em texto está em [`linkedin-kit.txt`](linkedin-kit.txt) e o banner em [`linkedin-banner.png`](linkedin-banner.png).
+
 ## Tecnologias
 
 - **Python 3.15** (compatível com 3.13) — leitura de JSON, validação, escape e renderização com `string.Template`.
@@ -36,6 +38,9 @@ Stack apresentada no portfólio: **PHP/Laravel, C#, Python, Docker, APIs, IoT, M
 ├── build.py                       # CLI que gera index.html na raiz
 ├── index.html                     # Site versionado, servido pelo GitHub Pages
 ├── curriculo-joao-marcelo.pdf     # Currículo (preservado)
+├── linkedin-kit.pdf               # Kit de perfil para copiar no LinkedIn
+├── linkedin-kit.txt               # Mesmo conteúdo em texto puro
+├── linkedin-banner.png            # Banner 1584 × 396 px
 ├── Dockerfile                     # Build em Python 3.15-slim
 └── README.md
 ```
@@ -92,6 +97,16 @@ python -m http.server 8000
 ```
 
 Acesse <http://localhost:8000>. O nome da pasta não importa: o servidor serve `index.html` e o PDF a partir da raiz.
+
+## Kit LinkedIn
+
+O kit reúne os textos do perfil profissional em um PDF A4 de oito páginas, com blocos prontos para copiar e links clicáveis:
+
+- [`linkedin-kit.pdf`](linkedin-kit.pdf) — versão diagramada, com capa e checklist.
+- [`linkedin-kit.txt`](linkedin-kit.txt) — mesmo conteúdo em texto puro, para colar sem quebras de linha.
+- [`linkedin-banner.png`](linkedin-banner.png) — banner de 1584 × 396 px.
+
+Todo o conteúdo parte do currículo e dos repositórios públicos. Datas, vínculos e resultados não foram inventados.
 
 ## Testes
 

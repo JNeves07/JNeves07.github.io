@@ -1,0 +1,272 @@
+KIT LINKEDIN — JOÃO MARCELO NEVES DE LIMA
+Conteúdo pronto para copiar e colar no LinkedIn.
+Baseado no currículo de 2026 e nos repositórios públicos de github.com/JNeves07.
+Última revisão: 30/11/2026.
+
+========================================================================
+01. HEADLINE
+========================================================================
+
+Opção 1 · recomendada (115 caracteres):
+Desenvolvedor Back-End | PHP · Laravel · Docker · APIs REST | Python para dados | Estágio em Engenharia de Software
+
+Opção 2 · formação e produto (121 caracteres):
+Engenheiro de Software em formação | Back-End PHP/Laravel | Docker, APIs e Banco de Dados | Fábrica de Software UniFacema
+
+Opção 3 · objetiva para busca (102 caracteres):
+Desenvolvedor Back-End | PHP, Laravel, Python, Docker, MySQL, PostgreSQL, APIs REST | Aberto a estágio
+
+
+========================================================================
+02. SOBRE
+========================================================================
+
+Antes de programar, fui redator e professor. Isso moldou meu jeito de trabalhar: escrevo código claro, documento decisões e explico soluções técnicas de um jeito que qualquer pessoa da equipe entende.
+
+Hoje sou programador back-end na Fábrica de Software do UniFacema, em Caxias (MA), onde desenvolvo sistemas institucionais com PHP, Laravel, Docker e TypeScript. Atuo em funcionalidades de organização, controle e análise de dados, apoio o front-end com HTML5, CSS3, JavaScript e React e também cuido de redes e da configuração de servidores físicos e virtuais.
+
+Curso Engenharia de Software (7º período, conclusão em jul/2026) na Universidade Anhanguera e Análise e Desenvolvimento de Sistemas (4º período, conclusão em jul/2027) no Centro Universitário de Ciência e Tecnologia do Maranhão. Também estudo Python para dados, estruturas de dados, APIs REST, IoT e boas práticas de engenharia.
+
+Gosto de transformar problemas reais em produto funcionando. Entre os projetos que publiquei estão o TrilhaCerta, MVP de tutor adaptativo inclusivo para a 3ª temporada do Sebrae Supernova, com front-end responsivo, PWA offline, jogo em quatro telas e API FastAPI; o Juris-Lab, aplicação de busca e organização de jurisprudência com FastAPI, SQLite e PostgreSQL; e o VariantScope, brief rastreável de evidências genômicas com FastAPI, Docker e Vercel.
+
+Busco estágio ou vaga júnior em desenvolvimento back-end, engenharia de software ou dados. Tenho disponibilidade para aprender rápido, colaborar com times multidisciplinares e assumir responsabilidade por entregas.
+
+Contato: marcelejoao7@gmail.com
+GitHub: github.com/JNeves07
+Portfólio: jneves07.github.io
+
+
+========================================================================
+03. EXPERIÊNCIA
+========================================================================
+
+Programador Back-End
+Fábrica de Software, UniFacema
+Caxias, Maranhão, Brasil · 2026 – o momento
+
+• Desenvolvo o back-end de sistemas institucionais com PHP, Laravel, Docker e TypeScript.
+• Implemento funcionalidades de organização, controle e análise de dados institucionais.
+• Crio e mantenho APIs REST, com modelagem e consultas em MySQL e PostgreSQL.
+• Apoio o front-end com HTML5, CSS3, JavaScript e React.
+• Administro redes e configuro servidores físicos e virtuais.
+• Trabalho com Git e GitHub no versionamento e com Kanban na organização das tarefas.
+
+
+========================================================================
+04. FORMAÇÃO ACADÊMICA
+========================================================================
+
+Bacharelado em Engenharia de Software
+Universidade Anhanguera (EAD)
+7º período · conclusão prevista em jul/2026
+Formação com foco em engenharia de software, arquitetura, banco de dados, APIs e desenvolvimento back-end.
+
+Tecnologia em Análise e Desenvolvimento de Sistemas
+Centro Universitário de Ciência e Tecnologia do Maranhão
+4º período · conclusão prevista em jul/2027
+Formação técnica em análise, projeto e desenvolvimento de sistemas, com prática em programação, banco de dados e infraestrutura.
+
+
+========================================================================
+05. LICENÇAS E CERTIFICADOS
+========================================================================
+
+Introdução à Linguagem Python | Universidade Anhanguera | 2026
+Introdução à Análise de Dados com Python | Universidade Anhanguera | 2026
+Estruturas de Dados em Python | Universidade Anhanguera | 2026
+IoT e Programação de Sensores (4 módulos) | Universidade Anhanguera | 2026
+Coaching e Liderança (3 módulos) | Universidade Anhanguera | 2026
+
+
+========================================================================
+06. PROJETOS
+========================================================================
+
+01. TrilhaCerta — tutor adaptativo inclusivo
+Produto publicado · Sebrae Supernova, 3ª temporada
+MVP de tutor adaptativo para educação básica: ajusta o que estudar, com rastreamento BKT e roteamento por incerteza acima de 35%, e como apresentar, com preferências escolhidas por pessoas e sem inferir diagnóstico. Front-end responsivo, PWA offline, jogo em quatro telas (mapa, desafio, conquistas e perfil), painel do professor e API FastAPI com motor local determinístico. São 48 testes automatizados e Lighthouse 100 em acessibilidade, boas práticas e SEO.
+URL do projeto: https://jneves07.github.io/TrilhaCerta/
+Repositório: https://github.com/JNeves07/TrilhaCerta
+Material extra: https://jneves07.github.io/TrilhaCerta/docs/print-vencedor.pdf
+
+02. Juris-Lab — busca e organização de jurisprudência
+Aplicação full-stack · FastAPI, SQLite, PostgreSQL e pgvector
+Aplicação para busca em linguagem natural, curadoria e rastreabilidade de decisões judiciais. API FastAPI com modos SQLite e PostgreSQL + pgvector, filtros combináveis, pastas, tags, favoritos e anotações. Front-end em HTML, CSS e JavaScript puro, servido pela própria API; deploy serverless na Vercel.
+URL do projeto: https://juris-lab-beryl.vercel.app
+Repositório: https://github.com/JNeves07/Juris-Lab
+
+03. VariantScope — evidências de variantes genômicas
+Aplicação full-stack · FastAPI, Docker e Vercel
+Aplicação que recebe um rsID ou uma alteração proteica e devolve um brief rastreável com ClinVar, literatura PubMed graduada por nível de evidência e ensaios do ClinicalTrials.gov. FastAPI, Docker, cache TTL, modo demo offline e deploy na Vercel. Cada afirmação aponta para PMID, NCT ou rsID; o sistema não emite conclusão médica.
+URL do projeto: https://variant-scope.vercel.app
+Repositório: https://github.com/JNeves07/VariantScope
+
+04. Portfólio profissional — João Marcelo
+Site estático · Python, GitHub Pages e CI
+Site gerado com Python a partir de dados em JSON e publicado no GitHub Pages. Reúne projetos, tecnologias, experiência, currículo em PDF e canais de contato. A CI valida o HTML versionado, os dados do gerador e os testes da biblioteca padrão.
+URL do projeto: https://jneves07.github.io
+Repositório: https://github.com/JNeves07/JNeves07.github.io
+
+05. PokeDex-API — API REST em PHP e Laravel
+Projeto de estudo · PHP 8.4, Laravel 12 e SQLite
+Reimplementação do domínio de uma Pokédex em PHP 8.4 e Laravel 12, com API REST paginada, filtros, validação, Eloquent, SQLite, testes PHPUnit, Docker e GitHub Actions.
+URL do projeto: não se aplica
+Repositório: https://github.com/JNeves07/PokeDex-API
+
+06. Academia.NET — sistema acadêmico em C#
+Projeto de estudo · .NET 10, C# e xUnit
+Sistema de console para cadastro e consulta de alunos e professores, refatorado com Arquitetura Limpa em .NET 10 e C#. Regras de negócio no domínio, casos de uso na aplicação, testes xUnit, Docker e integração contínua.
+URL do projeto: não se aplica
+Repositório: https://github.com/JNeves07/Academia.NET
+
+
+========================================================================
+07. COMPETÊNCIAS, NA ORDEM
+========================================================================
+
+01. PHP
+02. Laravel
+03. Python
+04. Docker
+05. APIs REST
+06. MySQL
+07. PostgreSQL
+08. Git
+09. GitHub
+10. Linux
+11. JavaScript
+12. TypeScript
+13. React
+14. C#
+15. .NET
+16. HTML5
+17. CSS3
+18. Nginx
+19. Docker Compose
+20. SQL
+21. IoT
+22. Kanban
+23. Análise de Dados
+24. Estruturas de Dados
+25. Redes de Computadores
+26. Bootstrap
+27. Tailwind CSS
+28. ASP.NET
+29. Metodologias Ágeis
+30. Comunicação Técnica
+
+
+========================================================================
+08. IDIOMAS
+========================================================================
+
+Português: Nativo
+Inglês: B1 · intermediário
+Espanhol: B1 · intermediário
+Libras: Intermediário
+
+
+========================================================================
+09. DESTAQUES
+========================================================================
+
+TrilhaCerta — site do produto | https://jneves07.github.io/TrilhaCerta/ | Produto funcionando, jogo e painel.
+TrilhaCerta — dossiê em PDF | https://jneves07.github.io/TrilhaCerta/docs/print-vencedor.pdf | Resumo executivo em A4.
+Portfólio profissional | https://jneves07.github.io | Projetos, tecnologias e currículo.
+Juris-Lab | https://juris-lab-beryl.vercel.app | Busca e organização de jurisprudência.
+VariantScope | https://variant-scope.vercel.app | Evidências de variantes genômicas.
+GitHub | https://github.com/JNeves07 | Código, testes e histórico de projetos.
+
+
+========================================================================
+10. CONTATO
+========================================================================
+
+E-mail: marcelejoao7@gmail.com
+LinkedIn: linkedin.com/in/joao-marcele-a30407336
+GitHub: github.com/JNeves07
+Portfólio: jneves07.github.io
+WhatsApp: (99) 98189-7798
+Localização: Caxias, Maranhão, Brasil
+URL personalizada sugerida: linkedin.com/in/joao-marcelo-neves (confira disponibilidade).
+
+
+========================================================================
+11. CHECKLIST DE PUBLICAÇÃO
+========================================================================
+
+[ ] Foto profissional com fundo neutro, rosto centralizado e boa resolução.
+[ ] Banner com o texto do kit, sem excesso de informações.
+[ ] Headline da opção 1 colada e revisada.
+[ ] Sobre com o texto do kit e uma frase final ajustada à vaga desejada.
+[ ] Experiência da Fábrica de Software criada com os bullets do kit.
+[ ] As duas graduações adicionadas com período e previsão de conclusão.
+[ ] Os cinco certificados cadastrados com emissor e ano.
+[ ] Os seis projetos adicionados, com link e descrição.
+[ ] Competências na ordem sugerida, começando pelas dez primeiras.
+[ ] Destaques com TrilhaCerta, portfólio, Juris-Lab e VariantScope.
+[ ] URL personalizada definida e revisada.
+[ ] Pedido de recomendação enviado a três pessoas.
+[ ] Post de lançamento do TrilhaCerta publicado.
+[ ] Perfil revisado em português, sem emojis e sem promessas não comprovadas.
+
+
+========================================================================
+12. TEXTO DO BANNER
+========================================================================
+
+JOÃO MARCELO NEVES DE LIMA
+Back-End · PHP/Laravel · Docker · APIs REST · Python
+Caxias, Maranhão · Aberto a estágio
+
+
+========================================================================
+13. ABERTO A OPORTUNIDADES
+========================================================================
+
+Cargos: Desenvolvedor Back-End, Desenvolvedor Júnior, Estagiário em Engenharia de Software
+Localidades: Caxias (MA), São Luís (MA), Remoto
+Tipos: Estágio e tempo integral
+Início: Imediato
+
+
+========================================================================
+14. PEDIDO DE RECOMENDAÇÃO
+========================================================================
+
+Olá, [nome]. Tudo bem? Estou organizando meu perfil para oportunidades de estágio em desenvolvimento back-end. Você acompanhou meu trabalho em [projeto ou contexto] e poderia escrever uma recomendação curta sobre [competência específica, como organização, clareza técnica ou entrega]? Posso enviar um rascunho com os pontos principais para facilitar. Obrigado!
+
+
+========================================================================
+15. MENSAGEM PARA RECRUTADOR
+========================================================================
+
+Olá, [nome]. Vi a vaga de [cargo] na [empresa] e acredito que meu perfil faz sentido: atuo com PHP, Laravel, Docker e APIs REST na Fábrica de Software do UniFacema, curso Engenharia de Software (7º período) e publico projetos com testes e deploy, como o TrilhaCerta. Posso enviar meu portfólio e conversar sobre a posição?
+
+
+========================================================================
+16. POST DE LANÇAMENTO
+========================================================================
+
+Depois de algumas semanas de trabalho, o TrilhaCerta está publicado.
+
+É um tutor adaptativo inclusivo para educação básica, criado para a 3ª temporada do Sebrae Supernova. O produto ajusta duas coisas: o que estudar, com rastreamento BKT e roteamento por incerteza, e como apresentar, com preferências escolhidas por pessoas — sem inferir diagnóstico.
+
+O que ficou pronto: front-end responsivo, PWA offline, jogo em quatro telas, painel do professor, API FastAPI, 48 testes automatizados e Lighthouse 100 em acessibilidade, boas práticas e SEO.
+
+Site: https://jneves07.github.io/TrilhaCerta/
+Código: https://github.com/JNeves07/TrilhaCerta
+Dossiê: https://jneves07.github.io/TrilhaCerta/docs/print-vencedor.pdf
+
+Estou em busca de estágio ou vaga júnior em back-end e engenharia de software. Se fizer sentido para alguém da sua rede, fico grato pelo compartilhamento.
+
+
+========================================================================
+17. LIMITES E CONSISTÊNCIA
+========================================================================
+
+- Não invente métricas, cargos, datas ou clientes.
+- Não transforme o TrilhaCerta em promessa de aprendizagem: é um MVP com simulação determinística.
+- Não use diagnóstico, laudo ou condição clínica como argumento.
+- Não crie ranking entre estudantes nem selo de condição pessoal.
+- Mantenha o mesmo nome, cargo e período no LinkedIn, GitHub, currículo e portfólio.
