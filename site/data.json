@@ -122,6 +122,17 @@
       "featured": false
     },
     {
+      "name": "Astraverso — Loja Oficial",
+      "kicker": "Loja e universo literário",
+      "description": "Loja estática do universo de Alycia Carvalho, com catálogo de e-books e edição física, lembranças sinalizadas em pré-venda, sacola local e pedido por WhatsApp ou e-mail. Visual editorial em ciano, Astro 5 e GitHub Pages.",
+      "url": "https://jneves07.github.io/astraverso/",
+      "repo_url": "https://github.com/JNeves07/astraverso",
+      "link_label": "Abrir loja",
+      "tags": ["Astro 5", "TypeScript", "GitHub Pages", "Acessibilidade"],
+      "metric": "",
+      "featured": false
+    },
+    {
       "name": "PokeDex-API",
       "kicker": "API REST de estudo em PHP",
       "description": "Domínio de Pokédex em PHP 8.4 e Laravel 12, com API paginada, filtros, validação, Eloquent, SQLite, PHPUnit, Docker e GitHub Actions.",
