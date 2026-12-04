@@ -32,59 +32,123 @@
       "status": "200 OK",
       "cargo": "Desenvolvedor Full-Stack",
       "onde": "Fábrica de Software, UniFacema",
-      "stack": ["PHP", "Laravel", "Python", "Docker", "PostgreSQL"],
-      "formacao": ["Eng. de Software", "ADS"],
+      "stack": [
+        "PHP",
+        "Laravel",
+        "Python",
+        "Docker",
+        "PostgreSQL"
+      ],
+      "formacao": [
+        "Eng. de Software",
+        "ADS"
+      ],
       "status_value": "aberto a estágio"
     }
   },
   "nav": [
-    {"label": "Serviços", "href": "#servicos"},
-    {"label": "Projetos", "href": "#projetos"},
-    {"label": "Tecnologias", "href": "#tecnologias"},
-    {"label": "Sobre", "href": "#sobre"},
-    {"label": "Contato", "href": "#contato"}
+    {
+      "label": "Serviços",
+      "href": "#servicos"
+    },
+    {
+      "label": "Projetos",
+      "href": "#projetos"
+    },
+    {
+      "label": "Tecnologias",
+      "href": "#tecnologias"
+    },
+    {
+      "label": "Sobre",
+      "href": "#sobre"
+    },
+    {
+      "label": "Contato",
+      "href": "#contato"
+    }
   ],
   "stats": [
-    {"value": "14", "label": "repositórios públicos"},
-    {"value": "8", "label": "projetos publicados"},
-    {"value": "123", "label": "testes no Juris-Lab"},
-    {"value": "47", "label": "testes no Nebula"}
+    {
+      "value": "14",
+      "label": "repositórios públicos"
+    },
+    {
+      "value": "8",
+      "label": "projetos publicados"
+    },
+    {
+      "value": "123",
+      "label": "testes no Juris-Lab"
+    },
+    {
+      "value": "47",
+      "label": "testes no Nebula"
+    }
   ],
   "capabilities": [
     {
       "number": "01",
       "title": "Desenvolvimento full-stack",
       "text": "Da modelagem de domínio à interface: regras de negócio, APIs REST com autenticação, validação e documentação, e telas responsivas. PHP/Laravel, Python/FastAPI, C#/ASP.NET Core e React.",
-      "tags": ["PHP", "Laravel", "FastAPI", "ASP.NET Core", "React"]
+      "tags": [
+        "PHP",
+        "Laravel",
+        "FastAPI",
+        "ASP.NET Core",
+        "React"
+      ]
     },
     {
       "number": "02",
       "title": "Dados e persistência",
       "text": "Consultas, índices e migrações em MySQL, PostgreSQL e SQLite. Experiência com busca full-text em português e PostgreSQL + pgvector.",
-      "tags": ["MySQL", "PostgreSQL", "pgvector", "SQLite"]
+      "tags": [
+        "MySQL",
+        "PostgreSQL",
+        "pgvector",
+        "SQLite"
+      ]
     },
     {
       "number": "03",
       "title": "Infra e entrega",
       "text": "Ambientes reproduzíveis com Docker, deploy em Vercel e servidores Linux com Nginx. Versionamento com Git e automação com GitHub Actions.",
-      "tags": ["Docker", "Linux", "Nginx", "GitHub Actions"]
+      "tags": [
+        "Docker",
+        "Linux",
+        "Nginx",
+        "GitHub Actions"
+      ]
     },
     {
       "number": "04",
       "title": "Front-end e acessibilidade",
       "text": "Interfaces responsivas em HTML, CSS, JavaScript, TypeScript e React. PWA offline, navegação por teclado e foco em bons resultados de Lighthouse.",
-      "tags": ["TypeScript", "React", "PWA", "Acessibilidade"]
+      "tags": [
+        "TypeScript",
+        "React",
+        "PWA",
+        "Acessibilidade"
+      ]
     }
   ],
   "projects": [
     {
       "name": "Nebula",
       "kicker": "Plataforma acadêmica modular",
-      "description": "Produto full-stack em .NET 10 com seis contextos — identidade, acadêmico, marketplace, grupos, avaliação e agenda — em um monólito modular com Clean Architecture, JWT, EF Core, testes e Docker.",
-      "url": "https://github.com/JNeves07/Nebula",
+      "description": "Produto full-stack em .NET 10 com seis contextos — identidade, acadêmico, marketplace, grupos, avaliação e agenda — em um monólito modular com Clean Architecture, JWT, EF Core, testes e Docker. Site do projeto publicado no GitHub Pages.",
+      "url": "https://jneves07.github.io/Nebula/",
       "repo_url": "https://github.com/JNeves07/Nebula",
-      "link_label": "Ver repositório",
-      "tags": [".NET 10", "ASP.NET Core", "EF Core", "JWT", "SQLite", "Docker"],
+      "link_label": "Ver site",
+      "tags": [
+        ".NET 10",
+        "ASP.NET Core",
+        "EF Core",
+        "JWT",
+        "SQLite",
+        "Docker"
+      ],
       "metric": "47 testes automatizados",
       "featured": true
     },
@@ -95,7 +159,13 @@
       "url": "https://juris-lab-beryl.vercel.app",
       "repo_url": "https://github.com/JNeves07/Juris-Lab",
       "link_label": "Abrir aplicação",
-      "tags": ["FastAPI", "PostgreSQL", "pgvector", "SQLite", "Vercel"],
+      "tags": [
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "SQLite",
+        "Vercel"
+      ],
       "metric": "123 testes automatizados",
       "featured": true
     },
@@ -106,7 +176,13 @@
       "url": "https://variant-scope.vercel.app",
       "repo_url": "https://github.com/JNeves07/VariantScope",
       "link_label": "Abrir aplicação",
-      "tags": ["FastAPI", "Docker", "Vercel", "ClinVar", "PubMed"],
+      "tags": [
+        "FastAPI",
+        "Docker",
+        "Vercel",
+        "ClinVar",
+        "PubMed"
+      ],
       "metric": "cache TTL e modo demo offline",
       "featured": true
     },
@@ -117,7 +193,14 @@
       "url": "https://github.com/JNeves07/UniApp-StudyHub",
       "repo_url": "https://github.com/JNeves07/UniApp-StudyHub",
       "link_label": "Ver repositório",
-      "tags": [".NET 8", "ASP.NET Core", ".NET MAUI", "MySQL", "JWT", "Docker"],
+      "tags": [
+        ".NET 8",
+        "ASP.NET Core",
+        ".NET MAUI",
+        "MySQL",
+        "JWT",
+        "Docker"
+      ],
       "metric": "API, app multiplataforma e CI",
       "featured": false
     },
@@ -128,7 +211,12 @@
       "url": "https://jneves07.github.io/TrilhaCerta/",
       "repo_url": "https://github.com/JNeves07/TrilhaCerta",
       "link_label": "Ver produto",
-      "tags": ["PWA", "FastAPI", "Offline", "Acessibilidade"],
+      "tags": [
+        "PWA",
+        "FastAPI",
+        "Offline",
+        "Acessibilidade"
+      ],
       "metric": "48 testes · Lighthouse 100",
       "featured": false
     },
@@ -139,7 +227,12 @@
       "url": "https://jneves07.github.io/astraverso/",
       "repo_url": "https://github.com/JNeves07/astraverso",
       "link_label": "Abrir loja",
-      "tags": ["Astro 5", "TypeScript", "GitHub Pages", "Acessibilidade"],
+      "tags": [
+        "Astro 5",
+        "TypeScript",
+        "GitHub Pages",
+        "Acessibilidade"
+      ],
       "metric": "",
       "featured": false
     },
@@ -150,7 +243,13 @@
       "url": "https://github.com/JNeves07/PokeDex-API",
       "repo_url": "https://github.com/JNeves07/PokeDex-API",
       "link_label": "Ver repositório",
-      "tags": ["PHP 8.4", "Laravel 12", "SQLite", "PHPUnit", "Docker"],
+      "tags": [
+        "PHP 8.4",
+        "Laravel 12",
+        "SQLite",
+        "PHPUnit",
+        "Docker"
+      ],
       "metric": "",
       "featured": false
     },
@@ -161,23 +260,92 @@
       "url": "https://github.com/JNeves07/Academia.NET",
       "repo_url": "https://github.com/JNeves07/Academia.NET",
       "link_label": "Ver repositório",
-      "tags": [".NET 10", "C#", "xUnit", "Clean Architecture", "Docker"],
+      "tags": [
+        ".NET 10",
+        "C#",
+        "xUnit",
+        "Clean Architecture",
+        "Docker"
+      ],
       "metric": "",
       "featured": false
     }
   ],
   "repositories_url": "https://github.com/JNeves07?tab=repositories",
   "technologies": [
-    {"category": "Linguagens & Front-end", "items": ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Bootstrap", "Tailwind CSS", "PHP", "C#"]},
-    {"category": "APIs & Dados", "items": ["Laravel", "ASP.NET Core", "FastAPI", ".NET", "Python", "APIs REST", "MySQL", "PostgreSQL", "pgvector", "SQLite"]},
-    {"category": "Infra & Ferramentas", "items": ["Docker", "Docker Compose", "Linux", "Nginx", "Git", "GitHub Actions", "Vercel"]},
-    {"category": "Práticas", "items": ["Testes automatizados", "Acessibilidade", "Kanban", "Análise de dados", "IoT"]}
+    {
+      "category": "Linguagens & Front-end",
+      "items": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Bootstrap",
+        "Tailwind CSS",
+        "PHP",
+        "C#"
+      ]
+    },
+    {
+      "category": "APIs & Dados",
+      "items": [
+        "Laravel",
+        "ASP.NET Core",
+        "FastAPI",
+        ".NET",
+        "Python",
+        "APIs REST",
+        "MySQL",
+        "PostgreSQL",
+        "pgvector",
+        "SQLite"
+      ]
+    },
+    {
+      "category": "Infra & Ferramentas",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "Linux",
+        "Nginx",
+        "Git",
+        "GitHub Actions",
+        "Vercel"
+      ]
+    },
+    {
+      "category": "Práticas",
+      "items": [
+        "Testes automatizados",
+        "Acessibilidade",
+        "Kanban",
+        "Análise de dados",
+        "IoT"
+      ]
+    }
   ],
   "process": [
-    {"step": "01", "title": "Entender o problema", "text": "Mapeio o fluxo atual, as regras de negócio e o que precisa mudar antes de escolher a tecnologia."},
-    {"step": "02", "title": "Modelar e prototipar", "text": "Desenho dados, contratos de API e a menor entrega que já resolve parte do problema."},
-    {"step": "03", "title": "Implementar com testes", "text": "Desenvolvo em incrementos, com validação, testes automatizados e revisão de código."},
-    {"step": "04", "title": "Entregar e evoluir", "text": "Publico com Docker e CI, documento o uso e acompanho os próximos ajustes."}
+    {
+      "step": "01",
+      "title": "Entender o problema",
+      "text": "Mapeio o fluxo atual, as regras de negócio e o que precisa mudar antes de escolher a tecnologia."
+    },
+    {
+      "step": "02",
+      "title": "Modelar e prototipar",
+      "text": "Desenho dados, contratos de API e a menor entrega que já resolve parte do problema."
+    },
+    {
+      "step": "03",
+      "title": "Implementar com testes",
+      "text": "Desenvolvo em incrementos, com validação, testes automatizados e revisão de código."
+    },
+    {
+      "step": "04",
+      "title": "Entregar e evoluir",
+      "text": "Publico com Docker e CI, documento o uso e acompanho os próximos ajustes."
+    }
   ],
   "about": {
     "paragraphs": [
@@ -218,10 +386,26 @@
   "contact": {
     "intro": "Estou aberto a estágio e vaga júnior em desenvolvimento full-stack, engenharia de software ou dados. Respondo e-mails e mensagens sobre projetos, oportunidades e colaboração.",
     "items": [
-      {"label": "E-mail", "url": "mailto:marcelejoao7@gmail.com", "text": "marcelejoao7@gmail.com"},
-      {"label": "LinkedIn", "url": "https://www.linkedin.com/in/joao-marcele-a30407336/", "text": "linkedin.com/in/joao-marcele-a30407336"},
-      {"label": "WhatsApp", "url": "https://wa.me/5599981897798", "text": "(99) 98189-7798"},
-      {"label": "GitHub", "url": "https://github.com/JNeves07", "text": "github.com/JNeves07"}
+      {
+        "label": "E-mail",
+        "url": "mailto:marcelejoao7@gmail.com",
+        "text": "marcelejoao7@gmail.com"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/joao-marcele-a30407336/",
+        "text": "linkedin.com/in/joao-marcele-a30407336"
+      },
+      {
+        "label": "WhatsApp",
+        "url": "https://wa.me/5599981897798",
+        "text": "(99) 98189-7798"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/JNeves07",
+        "text": "github.com/JNeves07"
+      }
     ]
   },
   "footer": {
