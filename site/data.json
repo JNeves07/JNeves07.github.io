@@ -1,9 +1,9 @@
 {
   "site": {
     "language": "pt-BR",
-    "title": "João Marcelo | Desenvolvedor Back-End e Engenheiro de Software",
-    "description": "Portfólio de João Marcelo Neves de Lima, desenvolvedor back-end em Caxias (MA). PHP, Laravel, Python, C#/.NET, Docker e APIs REST, com projetos publicados, testes e deploy.",
-    "keywords": "João Marcelo, desenvolvedor back-end, PHP, Laravel, Python, FastAPI, C#, .NET, Docker, APIs REST, PostgreSQL, MySQL, portfólio",
+    "title": "João Marcelo | Desenvolvedor Full-Stack e Engenheiro de Software",
+    "description": "Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker e APIs REST, com projetos publicados, testes e deploy.",
+    "keywords": "João Marcelo, desenvolvedor full-stack, PHP, Laravel, Python, FastAPI, C#, .NET, React, Docker, APIs REST, PostgreSQL, MySQL, portfólio",
     "canonical": "https://jneves07.github.io/",
     "og_image": "https://jneves07.github.io/og-image.png",
     "theme_color": "#071026"
@@ -17,9 +17,9 @@
   "owner": {
     "name": "João Marcelo Neves de Lima",
     "short_name": "João Marcelo",
-    "role": "Desenvolvedor back-end e engenheiro de software",
-    "lead": "Desenvolvo sistemas institucionais com PHP, Laravel e Docker na Fábrica de Software do UniFacema. Curso Engenharia de Software e publico projetos com testes, integração contínua e deploy — de APIs em FastAPI a aplicativos .NET MAUI.",
-    "availability": "Aberto a estágio e vaga júnior em back-end",
+    "role": "Desenvolvedor full-stack e engenheiro de software",
+    "lead": "Desenvolvo sistemas institucionais de ponta a ponta com PHP, Laravel, Docker e React na Fábrica de Software do UniFacema. Curso Engenharia de Software e ADS e publico projetos com testes, integração contínua e deploy — de APIs em FastAPI a aplicativos .NET MAUI.",
+    "availability": "Aberto a estágio e vaga júnior em desenvolvimento full-stack",
     "location": "Caxias, Maranhão, Brasil",
     "resume": "curriculo-joao-marcelo.pdf",
     "links": {
@@ -30,7 +30,7 @@
     },
     "api_card": {
       "status": "200 OK",
-      "cargo": "Programador Back-End",
+      "cargo": "Desenvolvedor Full-Stack",
       "onde": "Fábrica de Software, UniFacema",
       "stack": ["PHP", "Laravel", "Python", "Docker", "PostgreSQL"],
       "formacao": ["Eng. de Software", "ADS"],
@@ -45,17 +45,17 @@
     {"label": "Contato", "href": "#contato"}
   ],
   "stats": [
-    {"value": "12", "label": "repositórios públicos"},
-    {"value": "6", "label": "projetos publicados"},
+    {"value": "14", "label": "repositórios públicos"},
+    {"value": "8", "label": "projetos publicados"},
     {"value": "123", "label": "testes no Juris-Lab"},
-    {"value": "48", "label": "testes no TrilhaCerta"}
+    {"value": "47", "label": "testes no Nebula"}
   ],
   "capabilities": [
     {
       "number": "01",
-      "title": "Back-end e APIs",
-      "text": "Modelagem de domínio, regras de negócio e APIs REST com autenticação, validação e documentação. PHP/Laravel, Python/FastAPI e C#/ASP.NET Core.",
-      "tags": ["PHP", "Laravel", "FastAPI", "ASP.NET Core"]
+      "title": "Desenvolvimento full-stack",
+      "text": "Da modelagem de domínio à interface: regras de negócio, APIs REST com autenticação, validação e documentação, e telas responsivas. PHP/Laravel, Python/FastAPI, C#/ASP.NET Core e React.",
+      "tags": ["PHP", "Laravel", "FastAPI", "ASP.NET Core", "React"]
     },
     {
       "number": "02",
@@ -77,6 +77,17 @@
     }
   ],
   "projects": [
+    {
+      "name": "Nebula",
+      "kicker": "Plataforma acadêmica modular",
+      "description": "Produto full-stack em .NET 10 com seis contextos — identidade, acadêmico, marketplace, grupos, avaliação e agenda — em um monólito modular com Clean Architecture, JWT, EF Core, testes e Docker.",
+      "url": "https://github.com/JNeves07/Nebula",
+      "repo_url": "https://github.com/JNeves07/Nebula",
+      "link_label": "Ver repositório",
+      "tags": [".NET 10", "ASP.NET Core", "EF Core", "JWT", "SQLite", "Docker"],
+      "metric": "47 testes automatizados",
+      "featured": true
+    },
     {
       "name": "Juris-Lab",
       "kicker": "Busca e organização de jurisprudência",
@@ -108,7 +119,7 @@
       "link_label": "Ver repositório",
       "tags": [".NET 8", "ASP.NET Core", ".NET MAUI", "MySQL", "JWT", "Docker"],
       "metric": "API, app multiplataforma e CI",
-      "featured": true
+      "featured": false
     },
     {
       "name": "TrilhaCerta",
@@ -157,10 +168,9 @@
   ],
   "repositories_url": "https://github.com/JNeves07?tab=repositories",
   "technologies": [
-    {"category": "Back-end", "items": ["PHP", "Laravel", "Python", "FastAPI", "C#", ".NET", "ASP.NET Core", "APIs REST"]},
-    {"category": "Front-end", "items": ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Bootstrap", "Tailwind CSS"]},
-    {"category": "Dados", "items": ["MySQL", "PostgreSQL", "pgvector", "SQLite", "SQL", "Modelagem de dados"]},
-    {"category": "Infra e DevOps", "items": ["Docker", "Docker Compose", "Linux", "Nginx", "Git", "GitHub Actions", "Vercel"]},
+    {"category": "Linguagens & Front-end", "items": ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Bootstrap", "Tailwind CSS", "PHP", "C#"]},
+    {"category": "APIs & Dados", "items": ["Laravel", "ASP.NET Core", "FastAPI", ".NET", "Python", "APIs REST", "MySQL", "PostgreSQL", "pgvector", "SQLite"]},
+    {"category": "Infra & Ferramentas", "items": ["Docker", "Docker Compose", "Linux", "Nginx", "Git", "GitHub Actions", "Vercel"]},
     {"category": "Práticas", "items": ["Testes automatizados", "Acessibilidade", "Kanban", "Análise de dados", "IoT"]}
   ],
   "process": [
@@ -172,7 +182,7 @@
   "about": {
     "paragraphs": [
       "Antes de programar, fui redator e professor. Por isso escrevo código claro, documento decisões e explico soluções técnicas de um jeito que qualquer pessoa da equipe entende.",
-      "Hoje trabalho no back-end de sistemas que organizam, controlam e analisam dados institucionais, e dou apoio ao front-end quando preciso. Também cuido de redes e da configuração de servidores físicos e virtuais.",
+      "Hoje desenvolvo sistemas institucionais de ponta a ponta, do modelo de dados e da API à interface, e também cuido de redes e da configuração de servidores físicos e virtuais.",
       "Gosto de transformar problema real em produto funcionando: do modelo de dados e da API até a interface, os testes e o deploy. Aprendo rápido, colaboro com times multidisciplinares e assumo responsabilidade por entregas."
     ],
     "principles": [
@@ -184,12 +194,12 @@
   },
   "experience": [
     {
-      "title": "Programador Back-End",
+      "title": "Desenvolvedor Full-Stack",
       "meta": "Fábrica de Software, UniFacema. De 2026 até hoje.",
       "highlights": [
-        "Back-end de sistemas institucionais com PHP, Laravel, Docker e TypeScript.",
+        "Desenvolvimento full-stack de sistemas institucionais com PHP, Laravel, Docker e TypeScript.",
         "Funcionalidades de organização, controle e análise de dados.",
-        "Apoio ao front-end com HTML5, CSS3, JavaScript e React.",
+        "Interfaces e apoio ao front-end com HTML5, CSS3, JavaScript e React.",
         "Gestão de redes e configuração de servidores físicos e virtuais."
       ]
     }
@@ -206,7 +216,7 @@
   ],
   "languages": "Português nativo. Inglês B1, espanhol B1 e Libras em nível intermediário.",
   "contact": {
-    "intro": "Estou aberto a estágio e vaga júnior em back-end, engenharia de software ou dados. Respondo e-mails e mensagens sobre projetos, oportunidades e colaboração.",
+    "intro": "Estou aberto a estágio e vaga júnior em desenvolvimento full-stack, engenharia de software ou dados. Respondo e-mails e mensagens sobre projetos, oportunidades e colaboração.",
     "items": [
       {"label": "E-mail", "url": "mailto:marcelejoao7@gmail.com", "text": "marcelejoao7@gmail.com"},
       {"label": "LinkedIn", "url": "https://www.linkedin.com/in/joao-marcele-a30407336/", "text": "linkedin.com/in/joao-marcele-a30407336"},
