@@ -2,8 +2,8 @@
   "site": {
     "language": "pt-BR",
     "title": "João Marcelo | Desenvolvedor Full-Stack e Engenheiro de Software",
-    "description": "Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker e APIs REST, com projetos publicados, testes e deploy.",
-    "keywords": "João Marcelo, desenvolvedor full-stack, PHP, Laravel, Python, FastAPI, C#, .NET, React, Docker, APIs REST, PostgreSQL, MySQL, portfólio",
+    "description": "Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker, APIs REST e ML aplicado, com projetos publicados, testes, CI e deploy.",
+    "keywords": "João Marcelo, desenvolvedor full-stack, PHP, Laravel, Python, FastAPI, C#, .NET, React, Docker, APIs REST, PostgreSQL, MySQL, Machine Learning, observabilidade, feature flags, pagamentos, portfólio",
     "canonical": "https://jneves07.github.io/",
     "og_image": "https://jneves07.github.io/og-image.png",
     "theme_color": "#071026"
@@ -70,11 +70,11 @@
   ],
   "stats": [
     {
-      "value": "14",
+      "value": "20",
       "label": "repositórios públicos"
     },
     {
-      "value": "8",
+      "value": "14",
       "label": "projetos publicados"
     },
     {
@@ -134,6 +134,108 @@
     }
   ],
   "projects": [
+    {
+      "name": "Ariadne",
+      "kicker": "Auditoria arquitetural de código Python",
+      "description": "Reconstrói o grafo de dependências, detecta ciclos, violações de camada, núcleo instável e acoplamento semântico escondido. Análise lexical determinística, com embeddings opcionais e relatório em JSON ou Mermaid.",
+      "url": "https://github.com/JNeves07/Ariadne",
+      "repo_url": "https://github.com/JNeves07/Ariadne",
+      "link_label": "Ver repositório",
+      "tags": [
+        "Python",
+        "AST",
+        "Grafos",
+        "FastAPI",
+        "Docker"
+      ],
+      "metric": "15 testes · CI",
+      "featured": true
+    },
+    {
+      "name": "Vigia",
+      "kicker": "AIOps com previsão de violação de SLO",
+      "description": "Projeta a degradação a partir da telemetria, estima o tempo até violar o SLO e decide scale_out, recycle_pool ou shed_load com cooldown, limite de ações e dry-run por padrão.",
+      "url": "https://github.com/JNeves07/Vigia",
+      "repo_url": "https://github.com/JNeves07/Vigia",
+      "link_label": "Ver repositório",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "AIOps",
+        "Observabilidade",
+        "Docker"
+      ],
+      "metric": "13 testes · CI",
+      "featured": true
+    },
+    {
+      "name": "Bussola",
+      "kicker": "Elasticidade-preço com inferência causal",
+      "description": "Mede elasticidade-preço com ajuste de backdoor, bootstrap e simulação contrafactual. O gerador sintético tem verdade conhecida para comparar a estimativa ingênua com a causal.",
+      "url": "https://github.com/JNeves07/Bussola",
+      "repo_url": "https://github.com/JNeves07/Bussola",
+      "link_label": "Ver repositório",
+      "tags": [
+        "Python",
+        "Inferência causal",
+        "NumPy",
+        "FastAPI",
+        "Docker"
+      ],
+      "metric": "9 testes · CI",
+      "featured": true
+    },
+    {
+      "name": "Farol",
+      "kicker": "Feature flags e experimentação A/B",
+      "description": "Bucketing determinístico, exposição fixada em SQLite, cache com ETag e teste z de duas proporções. O rollback automático desliga a variante quando o guardrail de erros dispara.",
+      "url": "https://github.com/JNeves07/Farol",
+      "repo_url": "https://github.com/JNeves07/Farol",
+      "link_label": "Ver repositório",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "A/B testing",
+        "SQLite",
+        "Docker"
+      ],
+      "metric": "21 testes · CI",
+      "featured": true
+    },
+    {
+      "name": "Rastro",
+      "kicker": "Session replay semântico e compacto",
+      "description": "Grava eventos comprimidos com zlib, deduplica por sequência e reconstrói a timeline com índice de fricção e player. O SDK não envia valores de input, corpos de requisição nem cookies.",
+      "url": "https://github.com/JNeves07/Rastro",
+      "repo_url": "https://github.com/JNeves07/Rastro",
+      "link_label": "Ver repositório",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "JavaScript",
+        "SQLite",
+        "Docker"
+      ],
+      "metric": "18 testes · CI",
+      "featured": true
+    },
+    {
+      "name": "Ponte",
+      "kicker": "Gateway de pagamentos multi-adquirente",
+      "description": "Idempotência estrita, retry com a mesma chave, circuit breaker por adquirente, fallback apenas para falha de infraestrutura e conciliação entre o registro local e o ledger.",
+      "url": "https://github.com/JNeves07/Ponte",
+      "repo_url": "https://github.com/JNeves07/Ponte",
+      "link_label": "Ver repositório",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Pagamentos",
+        "SQLite",
+        "Docker"
+      ],
+      "metric": "17 testes · CI",
+      "featured": true
+    },
     {
       "name": "Nebula",
       "kicker": "Plataforma acadêmica modular",
@@ -299,7 +401,9 @@
         "MySQL",
         "PostgreSQL",
         "pgvector",
-        "SQLite"
+        "SQLite",
+        "Machine Learning",
+        "Inferência causal"
       ]
     },
     {
@@ -321,7 +425,11 @@
         "Acessibilidade",
         "Kanban",
         "Análise de dados",
-        "IoT"
+        "IoT",
+        "Observabilidade",
+        "Cibersegurança",
+        "Pentest",
+        "Análise de malware"
       ]
     }
   ],
@@ -351,6 +459,7 @@
     "paragraphs": [
       "Antes de programar, fui redator e professor. Por isso escrevo código claro, documento decisões e explico soluções técnicas de um jeito que qualquer pessoa da equipe entende.",
       "Hoje desenvolvo sistemas institucionais de ponta a ponta, do modelo de dados e da API à interface, e também cuido de redes e da configuração de servidores físicos e virtuais.",
+      "Também estudo Machine Learning aplicado, cibersegurança com foco em pentest e análise de malware, e procuro unir essa base à engenharia de software no dia a dia.",
       "Gosto de transformar problema real em produto funcionando: do modelo de dados e da API até a interface, os testes e o deploy. Aprendo rápido, colaboro com times multidisciplinares e assumo responsabilidade por entregas."
     ],
     "principles": [

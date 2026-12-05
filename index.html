@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>João Marcelo | Desenvolvedor Full-Stack e Engenheiro de Software</title>
-<meta name="description" content="Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker e APIs REST, com projetos publicados, testes e deploy.">
-<meta name="keywords" content="João Marcelo, desenvolvedor full-stack, PHP, Laravel, Python, FastAPI, C#, .NET, React, Docker, APIs REST, PostgreSQL, MySQL, portfólio">
+<meta name="description" content="Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker, APIs REST e ML aplicado, com projetos publicados, testes, CI e deploy.">
+<meta name="keywords" content="João Marcelo, desenvolvedor full-stack, PHP, Laravel, Python, FastAPI, C#, .NET, React, Docker, APIs REST, PostgreSQL, MySQL, Machine Learning, observabilidade, feature flags, pagamentos, portfólio">
 <meta name="author" content="João Marcelo Neves de Lima">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://jneves07.github.io/">
@@ -15,12 +15,12 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="João Marcelo">
 <meta property="og:title" content="João Marcelo | Desenvolvedor Full-Stack e Engenheiro de Software">
-<meta property="og:description" content="Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker e APIs REST, com projetos publicados, testes e deploy.">
+<meta property="og:description" content="Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker, APIs REST e ML aplicado, com projetos publicados, testes, CI e deploy.">
 <meta property="og:url" content="https://jneves07.github.io/">
 <meta property="og:image" content="https://jneves07.github.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="João Marcelo | Desenvolvedor Full-Stack e Engenheiro de Software">
-<meta name="twitter:description" content="Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker e APIs REST, com projetos publicados, testes e deploy.">
+<meta name="twitter:description" content="Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker, APIs REST e ML aplicado, com projetos publicados, testes, CI e deploy.">
 <meta name="twitter:image" content="https://jneves07.github.io/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234169E1'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EJM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,7 +173,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
   "@type": "Person",
   "name": "João Marcelo Neves de Lima",
   "jobTitle": "Desenvolvedor full-stack e engenheiro de software",
-  "description": "Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker e APIs REST, com projetos publicados, testes e deploy.",
+  "description": "Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker, APIs REST e ML aplicado, com projetos publicados, testes, CI e deploy.",
   "url": "https://jneves07.github.io/",
   "email": "marcelejoao7@gmail.com",
   "address": {
@@ -210,6 +210,8 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
     "PostgreSQL",
     "pgvector",
     "SQLite",
+    "Machine Learning",
+    "Inferência causal",
     "Docker",
     "Docker Compose",
     "Linux",
@@ -221,7 +223,11 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
     "Acessibilidade",
     "Kanban",
     "Análise de dados",
-    "IoT"
+    "IoT",
+    "Observabilidade",
+    "Cibersegurança",
+    "Pentest",
+    "Análise de malware"
   ]
 }
 </script>
@@ -285,8 +291,8 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
   </div>
   <div class="wrap">
     <div class="stats" aria-label="Números do portfólio">
-        <div class="stat"><strong>14</strong><span>repositórios públicos</span></div>
-        <div class="stat"><strong>8</strong><span>projetos publicados</span></div>
+        <div class="stat"><strong>20</strong><span>repositórios públicos</span></div>
+        <div class="stat"><strong>14</strong><span>projetos publicados</span></div>
         <div class="stat"><strong>123</strong><span>testes no Juris-Lab</span></div>
         <div class="stat"><strong>47</strong><span>testes no Nebula</span></div>
     </div>
@@ -340,6 +346,90 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
         <article class="project is-featured">
           <div class="project-top">
             <span class="project-index">01</span>
+            <span class="project-metric">15 testes · CI</span>
+          </div>
+          <p class="project-kicker">Auditoria arquitetural de código Python</p>
+          <h3>Ariadne</h3>
+          <p class="project-text">Reconstrói o grafo de dependências, detecta ciclos, violações de camada, núcleo instável e acoplamento semântico escondido. Análise lexical determinística, com embeddings opcionais e relatório em JSON ou Mermaid.</p>
+          <ul class="tags project-tags"><li>Python</li><li>AST</li><li>Grafos</li><li>FastAPI</li><li>Docker</li></ul>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/JNeves07/Ariadne">Ver repositório <span aria-hidden="true">&#8599;</span></a>
+            
+          </div>
+        </article>
+        <article class="project is-featured">
+          <div class="project-top">
+            <span class="project-index">02</span>
+            <span class="project-metric">13 testes · CI</span>
+          </div>
+          <p class="project-kicker">AIOps com previsão de violação de SLO</p>
+          <h3>Vigia</h3>
+          <p class="project-text">Projeta a degradação a partir da telemetria, estima o tempo até violar o SLO e decide scale_out, recycle_pool ou shed_load com cooldown, limite de ações e dry-run por padrão.</p>
+          <ul class="tags project-tags"><li>Python</li><li>FastAPI</li><li>AIOps</li><li>Observabilidade</li><li>Docker</li></ul>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/JNeves07/Vigia">Ver repositório <span aria-hidden="true">&#8599;</span></a>
+            
+          </div>
+        </article>
+        <article class="project is-featured">
+          <div class="project-top">
+            <span class="project-index">03</span>
+            <span class="project-metric">9 testes · CI</span>
+          </div>
+          <p class="project-kicker">Elasticidade-preço com inferência causal</p>
+          <h3>Bussola</h3>
+          <p class="project-text">Mede elasticidade-preço com ajuste de backdoor, bootstrap e simulação contrafactual. O gerador sintético tem verdade conhecida para comparar a estimativa ingênua com a causal.</p>
+          <ul class="tags project-tags"><li>Python</li><li>Inferência causal</li><li>NumPy</li><li>FastAPI</li><li>Docker</li></ul>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/JNeves07/Bussola">Ver repositório <span aria-hidden="true">&#8599;</span></a>
+            
+          </div>
+        </article>
+        <article class="project is-featured">
+          <div class="project-top">
+            <span class="project-index">04</span>
+            <span class="project-metric">21 testes · CI</span>
+          </div>
+          <p class="project-kicker">Feature flags e experimentação A/B</p>
+          <h3>Farol</h3>
+          <p class="project-text">Bucketing determinístico, exposição fixada em SQLite, cache com ETag e teste z de duas proporções. O rollback automático desliga a variante quando o guardrail de erros dispara.</p>
+          <ul class="tags project-tags"><li>Python</li><li>FastAPI</li><li>A/B testing</li><li>SQLite</li><li>Docker</li></ul>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/JNeves07/Farol">Ver repositório <span aria-hidden="true">&#8599;</span></a>
+            
+          </div>
+        </article>
+        <article class="project is-featured">
+          <div class="project-top">
+            <span class="project-index">05</span>
+            <span class="project-metric">18 testes · CI</span>
+          </div>
+          <p class="project-kicker">Session replay semântico e compacto</p>
+          <h3>Rastro</h3>
+          <p class="project-text">Grava eventos comprimidos com zlib, deduplica por sequência e reconstrói a timeline com índice de fricção e player. O SDK não envia valores de input, corpos de requisição nem cookies.</p>
+          <ul class="tags project-tags"><li>Python</li><li>FastAPI</li><li>JavaScript</li><li>SQLite</li><li>Docker</li></ul>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/JNeves07/Rastro">Ver repositório <span aria-hidden="true">&#8599;</span></a>
+            
+          </div>
+        </article>
+        <article class="project is-featured">
+          <div class="project-top">
+            <span class="project-index">06</span>
+            <span class="project-metric">17 testes · CI</span>
+          </div>
+          <p class="project-kicker">Gateway de pagamentos multi-adquirente</p>
+          <h3>Ponte</h3>
+          <p class="project-text">Idempotência estrita, retry com a mesma chave, circuit breaker por adquirente, fallback apenas para falha de infraestrutura e conciliação entre o registro local e o ledger.</p>
+          <ul class="tags project-tags"><li>Python</li><li>FastAPI</li><li>Pagamentos</li><li>SQLite</li><li>Docker</li></ul>
+          <div class="project-links">
+            <a class="project-link" href="https://github.com/JNeves07/Ponte">Ver repositório <span aria-hidden="true">&#8599;</span></a>
+            
+          </div>
+        </article>
+        <article class="project is-featured">
+          <div class="project-top">
+            <span class="project-index">07</span>
             <span class="project-metric">47 testes automatizados</span>
           </div>
           <p class="project-kicker">Plataforma acadêmica modular</p>
@@ -353,7 +443,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
         </article>
         <article class="project is-featured">
           <div class="project-top">
-            <span class="project-index">02</span>
+            <span class="project-index">08</span>
             <span class="project-metric">123 testes automatizados</span>
           </div>
           <p class="project-kicker">Busca e organização de jurisprudência</p>
@@ -367,7 +457,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
         </article>
         <article class="project is-featured">
           <div class="project-top">
-            <span class="project-index">03</span>
+            <span class="project-index">09</span>
             <span class="project-metric">cache TTL e modo demo offline</span>
           </div>
           <p class="project-kicker">Evidências de variantes genômicas</p>
@@ -384,7 +474,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
     <div class="projects">
         <article class="project">
           <div class="project-top">
-            <span class="project-index">04</span>
+            <span class="project-index">10</span>
             <span class="project-metric">API, app multiplataforma e CI</span>
           </div>
           <p class="project-kicker">Marketplace acadêmico e grupos de estudo</p>
@@ -398,7 +488,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
         </article>
         <article class="project">
           <div class="project-top">
-            <span class="project-index">05</span>
+            <span class="project-index">11</span>
             <span class="project-metric">48 testes · Lighthouse 100</span>
           </div>
           <p class="project-kicker">Tutor adaptativo inclusivo</p>
@@ -412,7 +502,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
         </article>
         <article class="project">
           <div class="project-top">
-            <span class="project-index">06</span>
+            <span class="project-index">12</span>
             
           </div>
           <p class="project-kicker">Loja e universo literário</p>
@@ -426,7 +516,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
         </article>
         <article class="project">
           <div class="project-top">
-            <span class="project-index">07</span>
+            <span class="project-index">13</span>
             
           </div>
           <p class="project-kicker">API REST de estudo em PHP</p>
@@ -440,7 +530,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
         </article>
         <article class="project">
           <div class="project-top">
-            <span class="project-index">08</span>
+            <span class="project-index">14</span>
             
           </div>
           <p class="project-kicker">Sistema acadêmico em C#</p>
@@ -471,7 +561,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
         </div>
         <div class="tech-group">
           <h3>APIs &amp; Dados</h3>
-          <ul class="pills"><li>Laravel</li><li>ASP.NET Core</li><li>FastAPI</li><li>.NET</li><li>Python</li><li>APIs REST</li><li>MySQL</li><li>PostgreSQL</li><li>pgvector</li><li>SQLite</li></ul>
+          <ul class="pills"><li>Laravel</li><li>ASP.NET Core</li><li>FastAPI</li><li>.NET</li><li>Python</li><li>APIs REST</li><li>MySQL</li><li>PostgreSQL</li><li>pgvector</li><li>SQLite</li><li>Machine Learning</li><li>Inferência causal</li></ul>
         </div>
         <div class="tech-group">
           <h3>Infra &amp; Ferramentas</h3>
@@ -479,7 +569,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
         </div>
         <div class="tech-group">
           <h3>Práticas</h3>
-          <ul class="pills"><li>Testes automatizados</li><li>Acessibilidade</li><li>Kanban</li><li>Análise de dados</li><li>IoT</li></ul>
+          <ul class="pills"><li>Testes automatizados</li><li>Acessibilidade</li><li>Kanban</li><li>Análise de dados</li><li>IoT</li><li>Observabilidade</li><li>Cibersegurança</li><li>Pentest</li><li>Análise de malware</li></ul>
         </div>
     </div>
   </div>
@@ -524,6 +614,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#4C7BFF 55%,
       <h2 id="sobre-titulo" style="margin:14px 0 24px;font-size:clamp(2rem,4vw,2.8rem);letter-spacing:-.03em">Código claro, entrega com contexto</h2>
         <p>Antes de programar, fui redator e professor. Por isso escrevo código claro, documento decisões e explico soluções técnicas de um jeito que qualquer pessoa da equipe entende.</p>
         <p>Hoje desenvolvo sistemas institucionais de ponta a ponta, do modelo de dados e da API à interface, e também cuido de redes e da configuração de servidores físicos e virtuais.</p>
+        <p>Também estudo Machine Learning aplicado, cibersegurança com foco em pentest e análise de malware, e procuro unir essa base à engenharia de software no dia a dia.</p>
         <p>Gosto de transformar problema real em produto funcionando: do modelo de dados e da API até a interface, os testes e o deploy. Aprendo rápido, colaboro com times multidisciplinares e assumo responsabilidade por entregas.</p>
       <ul class="principles">
           <li>Código claro e documentado</li>
