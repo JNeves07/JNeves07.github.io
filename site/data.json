@@ -289,6 +289,22 @@
       "featured": true
     },
     {
+      "name": "Lastro",
+      "kicker": "Infraestrutura de evid?ncias para psicologia",
+      "description": "Conceito e prot?tipo determin?stico que conecta corre??o de testagem, laudo como grafo de evid?ncias e agenda com restri??es psicom?tricas, sob supervis?o humana e limites expl?citos. C?digo privado, com 42 testes e documenta??o de ?tica, normas e amea?as.",
+      "url": "https://jneves07.github.io/lastro.html",
+      "link_label": "Ler o conceito",
+      "tags": [
+        "Python",
+        "Psicometria",
+        "Auditoria",
+        "LGPD",
+        "?tica"
+      ],
+      "metric": "42 testes no n?cleo",
+      "featured": false
+    },
+    {
       "name": "UniApp-StudyHub",
       "kicker": "Marketplace acadêmico e grupos de estudo",
       "description": "Plataforma multiplataforma para compra, troca e doação de materiais acadêmicos, com grupos de estudo e reputação. API ASP.NET Core com JWT, PBKDF2, MySQL e aplicativo .NET MAUI.",

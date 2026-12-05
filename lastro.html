@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lastro | Infraestrutura de evidências para a prática psicológica</title>
+<meta name="description" content="Conceito e protótipo de uma plataforma que conecta correção de testagem, laudo como grafo de evidências e agenda com restrições psicométricas, sob supervisão humana e aderência à LGPD.">
+<meta name="author" content="João Marcelo Neves de Lima">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://jneves07.github.io/lastro.html">
+<meta name="theme-color" content="#071026">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="João Marcelo">
+<meta property="og:title" content="Lastro | Infraestrutura de evidências para a prática psicológica">
+<meta property="og:description" content="Automatizar o determinístico, tornar auditável o interpretativo e manter sob assinatura humana o que é privativo do psicólogo.">
+<meta property="og:url" content="https://jneves07.github.io/lastro.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lastro | Infraestrutura de evidências para a prática psicológica">
+<meta name="twitter:description" content="Conceito e protótipo determinístico para correção, laudo e agenda na avaliação psicológica.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%234169E1'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050A18;--bg-soft:#071026;--surface:#0A1530;--surface-2:#0E1B3D;--line:rgba(142,168,247,.14);--line-strong:rgba(142,168,247,.32);--royal:#4169E1;--link:#8EA8F7;--text:#E8EEFF;--muted:#A3B3DB;--white:#fff;--ok:#7EE0A6;--warn:#FFC857;--display:"Bricolage Grotesque",Figtree,system-ui,sans-serif;--sans:Figtree,system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--radius:18px;--shadow:0 30px 70px -30px rgba(0,0,0,.85);--max:1040px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(142,168,247,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(142,168,247,.04) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(circle at 50% 0,#000 0,transparent 70%);z-index:-1}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--white)}
+::selection{background:rgba(65,105,225,.45);color:var(--white)}
+a:focus-visible{outline:3px solid var(--white);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:16px;top:16px;z-index:100;padding:10px 16px;border-radius:8px;background:var(--white);color:var(--bg);font-weight:700}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.06;margin:0;color:var(--white)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(5,10,24,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--white);font-family:var(--display);font-weight:700}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--royal),#2A4FC4);font:700 .9rem var(--mono);letter-spacing:.04em;box-shadow:0 8px 24px -8px rgba(65,105,225,.85)}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text small{font:500 .64rem var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.back{font:600 .82rem var(--mono);color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.back:hover{color:var(--white)}
+.hero{position:relative;padding:72px 0 44px;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-340px;right:-140px;width:860px;height:860px;border-radius:50%;background:radial-gradient(circle,rgba(65,105,225,.24),transparent 62%);pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0;font:600 .72rem var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--link)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(126,224,166,.14)}
+h1{font-size:clamp(3.4rem,9vw,6.4rem);letter-spacing:-.05em;font-weight:800;margin:14px 0 0}
+h1 span{color:var(--link)}
+.hero-sub{font-family:var(--display);font-size:clamp(1.2rem,3vw,1.6rem);color:var(--text);margin:10px 0 0;font-weight:600}
+.hero-lead{max-width:44em;margin:18px 0 0;color:var(--muted);font-size:1.08rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.chip{font:600 .72rem var(--mono);letter-spacing:.03em;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;padding:7px 13px;background:rgba(10,21,48,.55)}
+.chip.ok{color:var(--ok);border-color:rgba(126,224,166,.34)}
+.chip.warn{color:var(--warn);border-color:rgba(255,200,87,.34)}
+.section{padding:56px 0;border-top:1px solid var(--line)}
+.section-head{max-width:52em}
+.kicker{font:600 .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--link);margin:0 0 10px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em}
+.section-head p{color:var(--muted);margin:14px 0 0}
+.grid{display:grid;gap:16px;margin-top:28px}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,rgba(14,27,61,.72),rgba(7,16,38,.72));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{font-size:1.15rem;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:.96rem;margin:10px 0 0}
+.card .tag{display:inline-block;font:600 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--link);margin-bottom:12px}
+.thesis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:30px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line)}
+.thesis-item{background:rgba(7,16,38,.86);padding:22px 24px}
+.thesis-item strong{display:block;font-family:var(--display);font-size:1.05rem;color:var(--white)}
+.thesis-item span{display:block;color:var(--muted);font-size:.9rem;margin-top:6px}
+.flow{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.flow li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(10,21,48,.5)}
+.flow .num{font:700 .8rem var(--mono);color:var(--link);padding-top:3px}
+.flow h3{font-size:1.05rem}
+.flow p{margin:6px 0 0;color:var(--muted);font-size:.94rem}
+.checklist{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.checklist li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--muted);font-size:.97rem}
+.checklist li::before{content:"✓";color:var(--ok);font-weight:700}
+.deny{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.deny li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--muted);font-size:.97rem}
+.deny li::before{content:"×";color:#FF8E8E;font-weight:700}
+.note{margin-top:26px;padding:18px 20px;border-left:2px solid var(--royal);background:rgba(14,27,61,.5);border-radius:0 12px 12px 0;color:var(--muted);font-size:.94rem}
+.note strong{color:var(--text)}
+.status{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:28px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--line)}
+.status div{background:rgba(7,16,38,.86);padding:20px 22px}
+.status strong{display:block;font-family:var(--display);font-size:1.7rem;line-height:1;color:var(--white)}
+.status span{display:block;color:var(--muted);font-size:.8rem;margin-top:6px}
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:.86rem}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){.cols-3,.thesis,.status{grid-template-columns:1fr 1fr}.cols-2{grid-template-columns:1fr}}
+@media (max-width:640px){.cols-3,.cols-2,.thesis,.status{grid-template-columns:1fr}.hero{padding-top:52px}.section{padding:44px 0}.header-inner{flex-wrap:wrap;padding:10px 0}.brand-text small{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="https://jneves07.github.io/" aria-label="João Marcelo, voltar ao portfólio">
+      <span class="brand-mark" aria-hidden="true">JM</span>
+      <span class="brand-text">João Marcelo<small>Portfólio</small></span>
+    </a>
+    <a class="back" href="https://jneves07.github.io/">&#8592; Voltar ao portfólio</a>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero wrap">
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Conceito de produto</p>
+    <h1>Lastro<span>.</span></h1>
+    <p class="hero-sub">Evidência que sustenta o laudo.</p>
+    <p class="hero-lead">Uma infraestrutura para a prática psicológica que conecta correção de testagem, produção de documentos e coordenação de agenda. O sistema automatiza o que é determinístico, torna auditável o que é interpretativo e mantém sob assinatura humana o que é privativo do psicólogo.</p>
+    <ul class="chips">
+      <li class="chip ok">Protótipo com 42 testes</li>
+      <li class="chip">Núcleo sem IA generativa</li>
+      <li class="chip">Dados fictícios</li>
+      <li class="chip warn">Código privado</li>
+    </ul>
+  </section>
+
+  <section class="section wrap" aria-labelledby="problema">
+    <div class="section-head">
+      <p class="kicker">O ponto de partida</p>
+      <h2 id="problema">Três dores que compartilham o mesmo objeto ausente</h2>
+      <p>As dores foram relatadas por profissionais com tempo de carreira. Elas parecem separadas, mas todas dependem de algo que nenhuma ferramenta trata como contrato: o protocolo de avaliação.</p>
+    </div>
+    <div class="grid cols-3">
+      <article class="card">
+        <span class="tag">Correção</span>
+        <h3>Testagem repetitiva e sujeita a erro silencioso</h3>
+        <p>Somar itens, conferir inversões, localizar a norma certa e transcrever o resultado. O risco não é apenas a lentidão. É a versão normativa errada, o item esquecido e a classificação copiada de outro caso.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Laudo</span>
+        <h3>Documento analógico que perde o vínculo com o dado</h3>
+        <p>O texto nasce de anotações dispersas e mistura descrição, inferência e conclusão. Meses depois, ninguém sabe de onde veio determinado número nem qual evidência sustentava determinada frase.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Agenda</span>
+        <h3>Horários que ignoram a validade psicométrica</h3>
+        <p>Uma avaliação completa exige cruzar competência, sala, intervalo entre etapas e janela de reaplicação. Um calendário genérico não conhece essas restrições e empurra o problema para o dia da sessão.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="tese">
+    <div class="section-head">
+      <p class="kicker">A tese</p>
+      <h2 id="tese">Automatizar, auditar e assinar são camadas diferentes</h2>
+      <p>A plataforma não promete substituir o julgamento clínico. Promete encurtar o caminho entre o dado e a decisão defensável, sem apagar o caminho percorrido.</p>
+    </div>
+    <div class="thesis">
+      <div class="thesis-item"><strong>Automatizar o determinístico</strong><span>Cálculo, validação de entrada, versão da norma e hash de proveniência.</span></div>
+      <div class="thesis-item"><strong>Auditar o interpretativo</strong><span>Cada afirmação tem autor humano, força declarada e evidências vinculadas.</span></div>
+      <div class="thesis-item"><strong>Preservar o privativo</strong><span>Conclusão, conduta e assinatura continuam sendo atos do psicólogo.</span></div>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="fluxos">
+    <div class="section-head">
+      <p class="kicker">Como o protótipo funciona</p>
+      <h2 id="fluxos">Três fluxos, um mesmo protocolo</h2>
+      <p>O protocolo declara etapas, instrumentos, competências, durações, intervalos e condições de validade. Correção, laudo e agenda leem o mesmo objeto e registram a versão usada em cada caso.</p>
+    </div>
+    <ol class="flow">
+      <li>
+        <span class="num">01</span>
+        <div>
+          <h3>Correção com proveniência</h3>
+          <p>O motor valida a entrada, confere instrumento e norma, aplica a tabela versionada e devolve escore, percentil, classificação e hash reproduzível. Aplicação incompleta, norma vencida ou instrumento não habilitado não recebem classificação.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">02</span>
+        <div>
+          <h3>Laudo como grafo de evidências</h3>
+          <p>O psicólogo escreve a afirmação e classifica sua força. O sistema verifica se existe lastro, bloqueia afirmação órfã e exige revisão humana explícita para hipótese diagnóstica. O texto continua sendo do profissional.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">03</span>
+        <div>
+          <h3>Agenda com integridade psicométrica</h3>
+          <p>O agendador respeita ordem, intervalo mínimo, reaplicação, competência, sala, validade do instrumento e vigência da norma. Quando não há encaixe, devolve um conflito nomeado em vez de mover a sessão em silêncio.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">04</span>
+        <div>
+          <h3>Trilha de auditoria encadeada</h3>
+          <p>Cada evento referencia o hash do anterior. Alterar um evento antigo quebra a cadeia e torna a adulteração detectável. A cadeia não impede a mudança, mas mostra que ela aconteceu.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="note"><strong>Recursos que decorrem da arquitetura.</strong> Mapa de completude por afirmação, lastro mínimo que revela dependência de uma única evidência, recall normativo quando uma versão muda e pacote de auditoria exportável para supervisão ou fiscalização.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="limites">
+    <div class="section-head">
+      <p class="kicker">A linha entre ajuda e dependência</p>
+      <h2 id="limites">Salvaguardas antes de funcionalidades</h2>
+      <p>A pergunta central não é o que a tecnologia consegue fazer. É o que ela não deve fazer pelo psicólogo.</p>
+    </div>
+    <div class="grid cols-2">
+      <article class="card">
+        <h3>O que o sistema garante</h3>
+        <ul class="checklist">
+          <li>Nenhum resultado de correção contém diagnóstico.</li>
+          <li>Nenhum laudo é assinado sem revisão humana de todas as afirmações.</li>
+          <li>Nenhuma norma é usada sem versão, fonte e validade declaradas.</li>
+          <li>Nenhuma etapa é agendada com instrumento não habilitado.</li>
+          <li>Nenhum conflito de agenda é resolvido por remoção silenciosa de restrição.</li>
+          <li>Todo artefato pode ser exportado e auditado.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>O que o sistema nunca faz</h3>
+        <ul class="deny">
+          <li>Emitir diagnóstico ou escolher conduta clínica.</li>
+          <li>Assinar documento no lugar do profissional.</li>
+          <li>Classificar aplicação incompleta ou com norma vencida.</li>
+          <li>Treinar modelo com dado de paciente.</li>
+          <li>Remover restrição clínica para preencher agenda.</li>
+          <li>Impedir a exportação do raciocínio e do histórico.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="rigor">
+    <div class="section-head">
+      <p class="kicker">Rigor do protótipo</p>
+      <h2 id="rigor">O que foi construído e o que ainda é hipótese</h2>
+      <p>O núcleo é determinístico, não usa rede e não depende de modelo de linguagem. Duas execuções com a mesma entrada produzem o mesmo resultado e o mesmo hash.</p>
+    </div>
+    <div class="status">
+      <div><strong>42</strong><span>testes automatizados no núcleo</span></div>
+      <div><strong>0</strong><span>dependências de execução</span></div>
+      <div><strong>5</strong><span>documentos de projeto e limites</span></div>
+      <div><strong>4</strong><span>tipos de evento auditado</span></div>
+    </div>
+    <p class="note"><strong>O que o protótipo não prova.</strong> Ele não prova melhora de desfecho clínico, segurança em escala nem modelo de negócio. Instrumentos e normas são fictícios. A assinatura é simulada e não tem validade ICP-Brasil. O próximo passo é um piloto com protocolo real, norma licenciada e um grupo pequeno de casos, medindo tempo, atrito e confiança.</p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="contexto">
+    <div class="section-head">
+      <p class="kicker">Contexto normativo</p>
+      <h2 id="contexto">Desenhado para o marco brasileiro</h2>
+      <p>O projeto considera a Resolução CFP nº 31/2022, a Resolução CFP nº 06/2019, a Resolução CFP nº 09/2024, o Manual Orientativo de Documentos de 2025, a Cartilha de IA do CFP de 2025 e a LGPD, incluindo o tratamento de dados de saúde no Art. 11.</p>
+    </div>
+    <p class="note">Este é um material de projeto e portfólio. Não é laudo, não é parecer jurídico e não substitui avaliação, supervisão ou decisão profissional. A implementação completa e os documentos técnicos estão em repositório privado.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Lastro · Conceito e protótipo por João Marcelo Neves de Lima</span>
+    <a href="https://jneves07.github.io/">Voltar ao portfólio &#8599;</a>
+  </div>
+</footer>
+</body>
+</html>
