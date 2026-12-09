@@ -39,6 +39,7 @@ class BuildTests(unittest.TestCase):
             'id="tecnologias"',
             'id="sobre"',
             'id="processo"',
+            'id="jogo"',
             'id="contato"',
             "PHP",
             "Laravel",
@@ -60,6 +61,17 @@ class BuildTests(unittest.TestCase):
             "Lugar na MIC UniFacema",
             "Lugar na Hackathon UniFacema",
             "Triagem",
+            "Rota de Deploy",
+            "APIs e dados",
+            "Plataformas",
+            'class="project-filters"',
+            'data-category="Web"',
+            'data-filter="todos"',
+            'data-filter="APIs e dados"',
+            'data-route="api"',
+            'data-route="dados"',
+            'data-route="web"',
+            'href="#jogo"',
             "Baixar currículo",
             'name="viewport" content="width=device-width, initial-scale=1"',
             'property="og:image"',
@@ -120,6 +132,19 @@ class BuildTests(unittest.TestCase):
         message = str(context.exception)
         self.assertIn("owner.name", message)
         self.assertIn("projects[0].url", message)
+
+    def test_invalid_game_and_category_are_rejected(self) -> None:
+        data = json.loads((ROOT / "site" / "data.json").read_text(encoding="utf-8"))
+        del data["projects"][0]["category"]
+        del data["game"]["routes"][0]["hint"]
+        template = (ROOT / "site" / "template.html").read_text(encoding="utf-8")
+
+        with self.assertRaises(site_build.BuildError) as context:
+            site_build.render(data, template)
+
+        message = str(context.exception)
+        self.assertIn("projects[0].category", message)
+        self.assertIn("game.routes[0].hint", message)
 
     def test_missing_template_placeholder_is_reported(self) -> None:
         data = json.loads((ROOT / "site" / "data.json").read_text(encoding="utf-8"))

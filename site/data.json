@@ -71,6 +71,10 @@
       "href": "#sobre"
     },
     {
+      "label": "Desafio",
+      "href": "#jogo"
+    },
+    {
       "label": "Contato",
       "href": "#contato"
     }
@@ -156,7 +160,8 @@
         "Docker"
       ],
       "metric": "15 testes · CI",
-      "featured": true
+      "featured": true,
+      "category": "APIs e dados"
     },
     {
       "name": "Vigia",
@@ -173,7 +178,8 @@
         "Docker"
       ],
       "metric": "13 testes · CI",
-      "featured": true
+      "featured": true,
+      "category": "APIs e dados"
     },
     {
       "name": "Bussola",
@@ -190,7 +196,8 @@
         "Docker"
       ],
       "metric": "9 testes · CI",
-      "featured": true
+      "featured": true,
+      "category": "APIs e dados"
     },
     {
       "name": "Farol",
@@ -207,7 +214,8 @@
         "Docker"
       ],
       "metric": "21 testes · CI",
-      "featured": true
+      "featured": true,
+      "category": "APIs e dados"
     },
     {
       "name": "Rastro",
@@ -224,7 +232,8 @@
         "Docker"
       ],
       "metric": "18 testes · CI",
-      "featured": true
+      "featured": true,
+      "category": "APIs e dados"
     },
     {
       "name": "Ponte",
@@ -241,7 +250,8 @@
         "Docker"
       ],
       "metric": "17 testes · CI",
-      "featured": true
+      "featured": true,
+      "category": "APIs e dados"
     },
     {
       "name": "Nebula",
@@ -259,7 +269,8 @@
         "Docker"
       ],
       "metric": "47 testes automatizados",
-      "featured": true
+      "featured": true,
+      "category": "Plataformas"
     },
     {
       "name": "Juris-Lab",
@@ -276,7 +287,8 @@
         "Vercel"
       ],
       "metric": "123 testes automatizados",
-      "featured": true
+      "featured": true,
+      "category": "Plataformas"
     },
     {
       "name": "VariantScope",
@@ -293,7 +305,8 @@
         "PubMed"
       ],
       "metric": "cache TTL e modo demo offline",
-      "featured": true
+      "featured": true,
+      "category": "APIs e dados"
     },
     {
       "name": "Lastro",
@@ -309,7 +322,8 @@
         "Ética"
       ],
       "metric": "42 testes no núcleo",
-      "featured": false
+      "featured": false,
+      "category": "Plataformas"
     },
     {
       "name": "UniApp-StudyHub",
@@ -327,7 +341,8 @@
         "Docker"
       ],
       "metric": "API, app multiplataforma e CI",
-      "featured": false
+      "featured": false,
+      "category": "Plataformas"
     },
     {
       "name": "TrilhaCerta",
@@ -343,7 +358,8 @@
         "Acessibilidade"
       ],
       "metric": "48 testes · Lighthouse 100",
-      "featured": false
+      "featured": false,
+      "category": "Plataformas"
     },
     {
       "name": "Astraverso · Loja Oficial",
@@ -359,7 +375,8 @@
         "Acessibilidade"
       ],
       "metric": "",
-      "featured": false
+      "featured": false,
+      "category": "Web"
     },
     {
       "name": "PokeDex-API",
@@ -376,7 +393,8 @@
         "Docker"
       ],
       "metric": "",
-      "featured": false
+      "featured": false,
+      "category": "APIs e dados"
     },
     {
       "name": "Academia.NET",
@@ -393,7 +411,8 @@
         "Docker"
       ],
       "metric": "",
-      "featured": false
+      "featured": false,
+      "category": "Plataformas"
     }
   ],
   "repositories_url": "https://github.com/JNeves07?tab=repositories",
@@ -557,5 +576,35 @@
   "footer": {
     "year": 2026,
     "name": "João Marcelo Neves de Lima"
+  },
+  "game": {
+    "eyebrow": "// Desafio rápido",
+    "title": "Rota de Deploy",
+    "lead": "Pedidos entram na fila e você escolhe a rota certa: API, Dados ou Web. Acerte a sequência, mantenha a estabilidade e faça o deploy.",
+    "note": "Roda no navegador, sem bibliotecas e sem imagens pesadas. Feito para ser leve.",
+    "cta": "Iniciar rodada",
+    "status_idle": "Pronto para jogar",
+    "status_running": "Rodada em andamento",
+    "status_win": "Deploy concluído",
+    "status_loss": "Estabilidade zerada",
+    "target_label": "Meta",
+    "target": "5 deploys",
+    "routes": [
+      {
+        "id": "api",
+        "label": "API",
+        "hint": "Serviços, integrações e regras de negócio"
+      },
+      {
+        "id": "dados",
+        "label": "Dados",
+        "hint": "Banco, consultas e consistência"
+      },
+      {
+        "id": "web",
+        "label": "Web",
+        "hint": "Interface, páginas e experiência"
+      }
+    ]
   }
 }

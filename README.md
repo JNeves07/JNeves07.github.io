@@ -9,7 +9,7 @@ O kit de perfil [`linkedin-kit.pdf`](linkedin-kit.pdf) reúne headline, seção 
 ## Tecnologias
 
 - **Python 3.15** (compatível com 3.13)  -  leitura de JSON, validação, escape e renderização com `string.Template`.
-- **HTML5, CSS3 e JavaScript**  -  layout responsivo, sem frameworks de front-end. O JavaScript é opcional e cuida de revelações no scroll, contadores, scrollspy e do checklist animado da triagem.
+- **HTML5, CSS3 e JavaScript**  -  layout responsivo, sem frameworks de front-end. O JavaScript é opcional e cuida de revelações no scroll, contadores, scrollspy, checklist animado da triagem, filtros e paginação dos projetos e do jogo Rota de Deploy.
 - **GitHub Pages**  -  publicação do `index.html` na raiz do repositório.
 - **Docker**  -  build reproduce o ambiente Python 3.15 em qualquer máquina.
 - **GitHub Actions**  -  testes, checagem do HTML versionado e upload do site como artifact.
@@ -124,7 +124,7 @@ Todo o conteúdo parte do currículo e dos repositórios públicos. Datas, vínc
 python -m unittest discover -s tests -v
 ```
 
-A suíte verifica que o HTML gerado contém nome, seções, projetos, tecnologias, link do currículo e links dos repositórios, que o `index.html` versionado está idempotente, que dados inválidos e JSON corrompido geram erros amigáveis, que placeholders ausentes são reportados e que `robots.txt`, `sitemap.xml` e `og-image.png` estão presentes.
+A suíte verifica que o HTML gerado contém nome, seções, projetos, categorias, jogo, tecnologias, link do currículo e links dos repositórios, que o `index.html` versionado está idempotente, que dados inválidos e JSON corrompido geram erros amigáveis, que placeholders ausentes são reportados e que `robots.txt`, `sitemap.xml` e `og-image.png` estão presentes.
 
 ## CI
 

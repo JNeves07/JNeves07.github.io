@@ -255,6 +255,32 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
 .project-link:hover{color:var(--white)}
 .project-link.muted{color:var(--muted)}
 .more-label{margin:36px 0 14px;font:600 .68rem var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+[hidden]{display:none!important}
+
+/* Projects: filtros e paginação */
+.project-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px}
+.project-filters{display:none;flex-wrap:wrap;gap:7px}
+.js .project-filters{display:flex}
+.filter-btn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(8,13,42,.6);color:var(--muted);font:600 .72rem var(--mono);letter-spacing:.04em;cursor:pointer;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.filter-btn span{color:var(--link);font-weight:700}
+.filter-btn:hover{border-color:var(--line-strong);color:var(--white)}
+.filter-btn[aria-pressed="true"]{border-color:rgba(201,255,106,.55);background:rgba(201,255,106,.12);color:var(--signal)}
+.filter-btn[aria-pressed="true"] span{color:var(--signal)}
+.project-count{margin:0;font:600 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.project-count span{color:var(--signal)}
+.project-pager{display:none}
+.js .project-pager{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.pager-arrow{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line-strong);border-radius:10px;background:rgba(10,16,48,.8);color:var(--text);font-size:.95rem;cursor:pointer;transition:border-color .2s ease,background .2s ease,color .2s ease,opacity .2s ease}
+.pager-arrow:hover:not(:disabled){border-color:var(--signal);background:rgba(201,255,106,.1);color:var(--signal)}
+.pager-arrow:disabled{opacity:.32;cursor:not-allowed}
+.pager-dots{display:flex;align-items:center;gap:6px}
+.pager-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(169,182,223,.3);cursor:pointer;transition:background .2s ease,transform .2s ease}
+.pager-dot:hover{background:var(--link)}
+.pager-dot.is-active{background:var(--signal);transform:scale(1.35)}
+.pager-status{font:500 .68rem var(--mono);letter-spacing:.06em;color:var(--muted);min-width:8.5em;text-align:center}
+.pager-all{padding:9px 14px;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--link);font:600 .72rem var(--mono);cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.pager-all:hover{border-color:var(--line-strong);color:var(--white)}
+.js .projects .project.is-hidden{display:none}
 .link-all{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font:600 .82rem var(--mono);color:var(--link)}
 .link-all:hover{color:var(--white)}
 
@@ -310,7 +336,57 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
 .achievement:nth-child(2) .achievement-rank{background:linear-gradient(100deg,var(--silver),var(--white));-webkit-background-clip:text;background-clip:text;color:transparent}
 .achievement-title{font-weight:600;color:var(--text);font-size:.95rem;line-height:1.4}
 
-/* Contact */
+/* Desafio */
+.game-section{position:relative;overflow:hidden}
+.game-section::after{content:"";position:absolute;left:50%;top:-30%;width:900px;height:900px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(201,255,106,.1),transparent 62%);pointer-events:none}
+.game-shell{position:relative;z-index:1;display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:center}
+.game-copy h2{font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:.98;letter-spacing:-.04em;margin:13px 0 0}
+.game-lead{margin:16px 0 0;color:var(--muted);max-width:44ch}
+.game-rules{list-style:none;display:grid;gap:9px;margin:22px 0 0;padding:0}
+.game-rules li{display:flex;align-items:flex-start;gap:11px;font-size:.9rem;color:var(--text)}
+.game-rules li span{flex:0 0 auto;display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(201,255,106,.34);border-radius:7px;background:rgba(201,255,106,.08);font:700 .62rem var(--mono);color:var(--signal)}
+.game-note{margin:18px 0 0;font:500 .66rem var(--mono);line-height:1.7;color:var(--muted)}
+.game-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--text)}
+.btn-ghost:hover{border-color:var(--white);color:var(--white);transform:translateY(-2px)}
+.game-console{position:relative;padding:20px;border:1px solid var(--line-strong);border-radius:22px;background:linear-gradient(180deg,rgba(16,24,67,.9),rgba(5,9,30,.98));box-shadow:var(--shadow);overflow:hidden}
+.game-console::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--signal),var(--cyan) 55%,transparent)}
+.game-console::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(140,160,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(140,160,255,.05) 1px,transparent 1px);background-size:34px 34px;pointer-events:none;mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.game-console>*{position:relative;z-index:1}
+.game-top{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.game-dot{width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(201,255,106,.12);animation:dotPulse 2.4s ease-in-out infinite}
+.game-status{font:600 .72rem var(--mono);letter-spacing:.06em;color:var(--text)}
+.game-count{margin-left:auto;font:500 .64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.game-count b{color:var(--signal);font-weight:700}
+.game-meters{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 0}
+.meter{display:grid;gap:7px}
+.meter-label{font:600 .6rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meter-hearts{display:flex;gap:5px}
+.heart{width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(201,255,106,.55);background:rgba(201,255,106,.16);box-shadow:inset 0 0 0 3px rgba(5,9,30,.9);transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.heart.is-lost{border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.08);transform:scale(.82)}
+.meter-track{position:relative;height:8px;margin-top:4px;border-radius:999px;background:rgba(169,182,223,.14);overflow:hidden}
+.meter-track span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--cyan),var(--signal));transition:width .25s ease}
+.game-screen{margin:18px 0 0;padding:16px 17px;border:1px solid var(--line);border-radius:14px;background:rgba(4,6,26,.55);min-height:132px;display:flex;flex-direction:column;justify-content:center}
+.ticket-label{margin:0;font:600 .6rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--link)}
+.ticket-text{margin:8px 0 0;font:600 1.02rem/1.5 var(--sans);color:var(--white)}
+.ticket-feedback{margin:10px 0 0;min-height:1.2em;font:500 .72rem var(--mono);line-height:1.5;color:var(--muted)}
+.ticket-feedback.is-ok{color:var(--ok)}
+.ticket-feedback.is-bad{color:#FF9D9D}
+.game-routes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 0}
+.route{position:relative;display:grid;gap:3px;padding:12px 12px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(10,16,48,.8);color:var(--text);text-align:left;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.route:hover:not(:disabled){border-color:var(--line-strong);background:rgba(61,107,255,.16);transform:translateY(-2px)}
+.route:disabled{opacity:.45;cursor:not-allowed}
+.route.is-right{border-color:var(--signal);background:rgba(201,255,106,.14)}
+.route.is-wrong{border-color:#FF6B6B;background:rgba(255,107,107,.12)}
+.route-label{font:700 .82rem var(--display);letter-spacing:-.01em;color:var(--white)}
+.route-hint{font:500 .58rem/1.4 var(--mono);letter-spacing:.02em;color:var(--muted)}
+.route-key{position:absolute;right:9px;top:9px;font:500 .7rem var(--mono);color:var(--muted);opacity:.7}
+.game-result{margin:14px 0 0;padding:14px 16px;border:1px solid rgba(201,255,106,.34);border-radius:12px;background:rgba(201,255,106,.07)}
+.game-result.is-loss{border-color:rgba(255,107,107,.42);background:rgba(255,107,107,.07)}
+.result-title{margin:0;font:700 .92rem var(--display);color:var(--white)}
+.result-text{margin:4px 0 0;font-size:.82rem;color:var(--muted)}
+
+
 .contact-panel{position:relative;overflow:hidden;padding:52px;border:1px solid var(--line-strong);border-radius:24px;background:linear-gradient(120deg,rgba(30,56,170,.36),rgba(6,10,35,.95) 55%,rgba(16,24,67,.94))}
 .contact-panel::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--grad);opacity:.9}
 .contact-panel::after{content:"";position:absolute;right:-12%;top:-48%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(201,255,106,.16),transparent 64%);pointer-events:none}
@@ -388,6 +464,8 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
   .hero-links{order:8}
   .terminal{order:9;width:100%;max-width:560px;margin:18px auto 0}
   .projects{grid-template-columns:repeat(2,1fr)}
+  .game-shell{grid-template-columns:1fr;gap:30px}
+  .game-copy{max-width:640px}
   .process{grid-template-columns:repeat(2,1fr)}
   .split{grid-template-columns:1fr;gap:40px}
   .tech-grid{grid-template-columns:1fr}
@@ -424,6 +502,18 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
   .stat span{color:#C2CCEA}
   .project-links{gap:10px 16px}
   .project-link{min-height:40px;padding:8px 2px}
+  .project-toolbar{align-items:flex-start}
+  .project-count{order:-1}
+  .filter-btn{padding:9px 12px}
+  .project-pager{gap:9px;margin-top:20px}
+  .pager-status{order:2;width:100%;min-width:0}
+  .game-console{padding:16px 14px;border-radius:18px}
+  .game-meters{grid-template-columns:1fr;gap:12px}
+  .game-routes{grid-template-columns:1fr}
+  .route{grid-template-columns:auto 1fr;align-items:center;gap:4px 10px}
+  .route-hint{grid-column:1/-1}
+  .game-actions .btn{flex:1 1 100%;justify-content:center}
+  .game-copy h2{font-size:clamp(2rem,10vw,2.8rem)}
   .pills{gap:8px}
   .pills li{padding:8px 10px;font-size:.8rem}
   .whatsapp-fab{width:48px;height:48px;right:16px;bottom:16px}
@@ -502,6 +592,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
         <a href="#projetos">Projetos</a>
         <a href="#tecnologias">Tecnologias</a>
         <a href="#sobre">Sobre</a>
+        <a href="#jogo">Desafio</a>
         <a href="#contato">Contato</a>
     </nav>
     <a class="header-cta" href="#triagem">Triagem rápida</a>
@@ -515,6 +606,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
   <a href="#tecnologias"><span class="rail-dot"></span><span class="rail-label">Tecnologias</span></a>
   <a href="#processo"><span class="rail-dot"></span><span class="rail-label">Processo</span></a>
   <a href="#sobre"><span class="rail-dot"></span><span class="rail-label">Sobre</span></a>
+  <a href="#jogo"><span class="rail-dot"></span><span class="rail-label">Desafio</span></a>
   <a href="#contato"><span class="rail-dot"></span><span class="rail-label">Contato</span></a>
 </nav>
 
@@ -667,12 +759,21 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
 <section id="projetos" class="section" data-num="03" aria-labelledby="projetos-titulo">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow"><span class="slash">//</span> Projetos selecionados</p>
+      <p class="eyebrow"><span class="slash">//</span> Projetos organizados</p>
       <h2 id="projetos-titulo">Produtos publicados, com código e evidências</h2>
-      <p>Aplicações reais com API, banco de dados, testes automatizados e deploy. Os três primeiros são os projetos que melhor representam o meu trabalho hoje.</p>
+      <p>Aplicações reais com API, banco de dados, testes automatizados e deploy. Use os filtros para ver por área e as setas para navegar pelas páginas.</p>
     </div>
-    <div class="projects">
-        <article class="project is-featured">
+    <div class="project-toolbar">
+      <div class="project-filters" role="group" aria-label="Filtrar projetos por área">
+            <button class="filter-btn" type="button" data-filter="todos" aria-pressed="true">Todos <span>15</span></button>
+            <button class="filter-btn" type="button" data-filter="APIs e dados" aria-pressed="true">APIs e dados <span>8</span></button>
+            <button class="filter-btn" type="button" data-filter="Plataformas" aria-pressed="true">Plataformas <span>6</span></button>
+            <button class="filter-btn" type="button" data-filter="Web" aria-pressed="true">Web <span>1</span></button>
+      </div>
+      <p class="project-count" aria-live="polite"><span id="projectCount">15</span> projetos</p>
+    </div>
+    <div class="projects" id="projectGrid">
+        <article class="project is-featured" data-category="APIs e dados" data-index="1">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Ariadne</span>
@@ -693,7 +794,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project is-featured">
+        <article class="project is-featured" data-category="APIs e dados" data-index="2">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Vigia</span>
@@ -714,7 +815,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project is-featured">
+        <article class="project is-featured" data-category="APIs e dados" data-index="3">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Bussola</span>
@@ -735,7 +836,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project is-featured">
+        <article class="project is-featured" data-category="APIs e dados" data-index="4">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Farol</span>
@@ -756,7 +857,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project is-featured">
+        <article class="project is-featured" data-category="APIs e dados" data-index="5">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Rastro</span>
@@ -777,7 +878,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project is-featured">
+        <article class="project is-featured" data-category="APIs e dados" data-index="6">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Ponte</span>
@@ -798,7 +899,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project is-featured">
+        <article class="project is-featured" data-category="Plataformas" data-index="7">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Nebula</span>
@@ -819,7 +920,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project is-featured">
+        <article class="project is-featured" data-category="Plataformas" data-index="8">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Juris-Lab</span>
@@ -840,7 +941,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project is-featured">
+        <article class="project is-featured" data-category="APIs e dados" data-index="9">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">VariantScope</span>
@@ -861,10 +962,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-    </div>
-    <p class="more-label">Também publicados</p>
-    <div class="projects">
-        <article class="project">
+        <article class="project" data-category="Plataformas" data-index="10">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Lastro</span>
@@ -885,7 +983,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project">
+        <article class="project" data-category="Plataformas" data-index="11">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">UniApp-StudyHub</span>
@@ -906,7 +1004,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project">
+        <article class="project" data-category="Plataformas" data-index="12">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">TrilhaCerta</span>
@@ -927,7 +1025,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project">
+        <article class="project" data-category="Web" data-index="13">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Astraverso · Loja Oficial</span>
@@ -948,7 +1046,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project">
+        <article class="project" data-category="APIs e dados" data-index="14">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">PokeDex-API</span>
@@ -969,7 +1067,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
-        <article class="project">
+        <article class="project" data-category="Plataformas" data-index="15">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">Academia.NET</span>
@@ -990,6 +1088,13 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
             </div>
           </div>
         </article>
+    </div>
+    <div class="project-pager" id="projectPager">
+      <button class="pager-arrow" id="projectPrev" type="button" aria-label="Página anterior de projetos">&#8592;</button>
+      <div class="pager-dots" id="projectDots" aria-hidden="true"></div>
+      <span class="pager-status" id="projectStatus" aria-live="polite"></span>
+      <button class="pager-arrow" id="projectNext" type="button" aria-label="Próxima página de projetos">&#8594;</button>
+      <button class="pager-all" id="projectAll" type="button" aria-pressed="false">Ver todos</button>
     </div>
     <a class="link-all" href="https://github.com/JNeves07?tab=repositories">Ver todos os repositórios <span aria-hidden="true">&#8599;</span></a>
   </div>
@@ -1117,7 +1222,60 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
   </div>
 </section>
 
-<section id="contato" class="section" data-num="08" aria-labelledby="contato-titulo">
+<section id="jogo" class="section game-section" data-num="08" aria-labelledby="jogo-titulo">
+  <div class="wrap">
+    <div class="game-shell">
+      <div class="game-copy">
+        <p class="eyebrow"><span class="slash">//</span> // Desafio rápido</p>
+        <h2 id="jogo-titulo">Rota de Deploy</h2>
+        <p class="game-lead">Pedidos entram na fila e você escolhe a rota certa: API, Dados ou Web. Acerte a sequência, mantenha a estabilidade e faça o deploy.</p>
+        <ul class="game-rules">
+          <li><span>01</span>Leia o ticket e escolha a rota certa.</li>
+          <li><span>02</span>Cada erro custa um ponto de estabilidade.</li>
+          <li><span>03</span>Cinco deploys antes de zerar a estabilidade.</li>
+        </ul>
+        <p class="game-note">Roda no navegador, sem bibliotecas e sem imagens pesadas. Feito para ser leve.</p>
+        <div class="game-actions">
+          <button class="btn btn-signal" id="gameStart" type="button">Iniciar rodada</button>
+          <button class="btn btn-ghost" id="gameRestart" type="button" hidden>Jogar de novo</button>
+        </div>
+      </div>
+      <div class="game-console" id="gameConsole" data-state="idle" data-idle="Pronto para jogar" data-running="Rodada em andamento" data-win="Deploy concluído" data-loss="Estabilidade zerada" data-target="5 deploys">
+        <div class="game-top">
+          <span class="game-dot" aria-hidden="true"></span>
+          <span class="game-status" id="gameStatus" role="status">Pronto para jogar</span>
+          <span class="game-count">Meta <b id="gameTarget">5 deploys</b></span>
+        </div>
+        <div class="game-meters">
+          <div class="meter">
+            <span class="meter-label">Estabilidade</span>
+            <div class="meter-hearts" id="gameLives" role="img" aria-label="Estabilidade: 3 de 3"></div>
+          </div>
+          <div class="meter">
+            <span class="meter-label">Deploys</span>
+            <div class="meter-track" aria-hidden="true"><span id="gameProgress"></span></div>
+          </div>
+        </div>
+        <div class="game-screen">
+          <p class="ticket-label" id="gameTicketLabel">Ticket 00</p>
+          <p class="ticket-text" id="gameTicket" aria-live="polite">Clique em iniciar para receber o primeiro pedido da fila.</p>
+          <p class="ticket-feedback" id="gameFeedback" aria-live="polite"></p>
+        </div>
+        <div class="game-routes" id="gameRoutes">
+          <button class="route" type="button" data-route="api"><span class="route-label">API</span><span class="route-hint">Serviços, integrações e regras de negócio</span><span class="route-key" aria-hidden="true">&#8594;</span></button>
+          <button class="route" type="button" data-route="dados"><span class="route-label">Dados</span><span class="route-hint">Banco, consultas e consistência</span><span class="route-key" aria-hidden="true">&#8594;</span></button>
+          <button class="route" type="button" data-route="web"><span class="route-label">Web</span><span class="route-hint">Interface, páginas e experiência</span><span class="route-key" aria-hidden="true">&#8594;</span></button>
+        </div>
+        <div class="game-result" id="gameResult" tabindex="-1" hidden>
+          <p class="result-title" id="gameResultTitle"></p>
+          <p class="result-text" id="gameResultText"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="section" data-num="09" aria-labelledby="contato-titulo">
   <div class="wrap">
     <div class="contact-panel">
       <p class="eyebrow"><span class="pulse" aria-hidden="true"></span><span class="slash">//</span> Contato</p>
@@ -1182,7 +1340,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
   }
 
   // Reveal on scroll
-  var targets = document.querySelectorAll('.section-head,.capability,.project,.step,.tech-group,.panel,.timeline-item,.contact-panel,.stats,.screening-copy,.screening-card');
+  var targets = document.querySelectorAll('.section-head,.capability,.project,.step,.tech-group,.panel,.timeline-item,.contact-panel,.stats,.screening-copy,.screening-card,.project-toolbar,.game-copy,.game-console');
   each(targets, function (el) {
     el.classList.add('reveal');
     var siblings = el.parentElement ? Array.prototype.slice.call(el.parentElement.children) : [];
@@ -1343,6 +1501,293 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#6E8FFF 42%,
       bubble.classList.add('is-pop');
     });
   });
+
+  // Projects: filtros por area e paginacao
+  var grid = document.getElementById('projectGrid');
+  if (grid) {
+    var cards = Array.prototype.slice.call(grid.children);
+    var filters = document.querySelectorAll('.filter-btn');
+    var countLabel = document.getElementById('projectCount');
+    var prevBtn = document.getElementById('projectPrev');
+    var nextBtn = document.getElementById('projectNext');
+    var dotsBox = document.getElementById('projectDots');
+    var pageLabel = document.getElementById('projectStatus');
+    var allBtn = document.getElementById('projectAll');
+    var activeFilter = 'todos';
+    var page = 0;
+    var expanded = false;
+    var pageSize = window.matchMedia('(max-width:720px)').matches ? 4 : 6;
+
+    function matchesFilter(card) {
+      return activeFilter === 'todos' || card.getAttribute('data-category') === activeFilter;
+    }
+
+    function renderProjects() {
+      var visible = cards.filter(matchesFilter);
+      var pages = expanded ? 1 : Math.max(1, Math.ceil(visible.length / pageSize));
+      if (page >= pages) page = pages - 1;
+      var start = expanded ? 0 : page * pageSize;
+      var end = expanded ? visible.length : Math.min(start + pageSize, visible.length);
+
+      each(cards, function (card) { card.classList.add('is-hidden'); });
+      each(visible.slice(start, end), function (card) {
+        card.classList.remove('is-hidden');
+        card.classList.add('is-in');
+      });
+
+      if (countLabel) countLabel.textContent = String(visible.length);
+      if (pageLabel) {
+        pageLabel.textContent = expanded
+          ? 'Todos os ' + visible.length
+          : (visible.length ? (start + 1) + ' a ' + end + ' de ' + visible.length : 'Nenhum projeto');
+      }
+      if (prevBtn) prevBtn.disabled = expanded || page <= 0;
+      if (nextBtn) nextBtn.disabled = expanded || page >= pages - 1;
+      if (allBtn) {
+        allBtn.textContent = expanded ? 'Mostrar em páginas' : 'Ver todos';
+        allBtn.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+      }
+      if (dotsBox) {
+        dotsBox.textContent = '';
+        if (!expanded) {
+          for (var dotIndex = 0; dotIndex < pages; dotIndex += 1) {
+            (function (index) {
+              var dot = document.createElement('button');
+              dot.type = 'button';
+              dot.className = 'pager-dot' + (index === page ? ' is-active' : '');
+              dot.setAttribute('aria-label', 'Página ' + (index + 1));
+              dot.addEventListener('click', function () {
+                page = index;
+                renderProjects();
+              });
+              dotsBox.appendChild(dot);
+            }(dotIndex));
+          }
+        }
+      }
+    }
+
+    each(filters, function (button) {
+      button.addEventListener('click', function () {
+        activeFilter = button.getAttribute('data-filter');
+        each(filters, function (item) {
+          item.setAttribute('aria-pressed', item === button ? 'true' : 'false');
+        });
+        page = 0;
+        expanded = false;
+        renderProjects();
+      });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        if (page > 0) { page -= 1; renderProjects(); }
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        var total = cards.filter(matchesFilter).length;
+        if (page < Math.ceil(total / pageSize) - 1) { page += 1; renderProjects(); }
+      });
+    }
+    if (allBtn) {
+      allBtn.addEventListener('click', function () {
+        expanded = !expanded;
+        page = 0;
+        renderProjects();
+      });
+    }
+
+    renderProjects();
+  }
+
+  // Jogo Rota de Deploy
+  var gameConsole = document.getElementById('gameConsole');
+  if (gameConsole) {
+    var startBtn = document.getElementById('gameStart');
+    var restartBtn = document.getElementById('gameRestart');
+    var statusEl = document.getElementById('gameStatus');
+    var livesEl = document.getElementById('gameLives');
+    var progressEl = document.getElementById('gameProgress');
+    var ticketLabel = document.getElementById('gameTicketLabel');
+    var ticketText = document.getElementById('gameTicket');
+    var feedbackEl = document.getElementById('gameFeedback');
+    var resultEl = document.getElementById('gameResult');
+    var resultTitle = document.getElementById('gameResultTitle');
+    var resultText = document.getElementById('gameResultText');
+    var routeButtons = document.querySelectorAll('.route');
+    var target = parseInt(gameConsole.getAttribute('data-target'), 10) || 5;
+    var totalLives = 3;
+    var running = false;
+    var locked = false;
+    var deploys = 0;
+    var lives = totalLives;
+    var ticketIndex = 0;
+    var tickets = [];
+    var routeNames = { api: 'API', dados: 'Dados', web: 'Web' };
+
+    var pool = [
+      { text: 'Um novo endpoint precisa validar o login e devolver um token.', route: 'api', why: 'Autenticação e contrato de resposta pertencem à API.' },
+      { text: 'Um webhook precisa receber a confirmação do pagamento e responder 200.', route: 'api', why: 'Receber eventos externos e responder status é papel da API.' },
+      { text: 'O aplicativo precisa consumir os dados em JSON sem acessar o banco.', route: 'api', why: 'A API expõe os dados e protege o acesso direto ao banco.' },
+      { text: 'Uma integração externa retornou 429 e a chamada precisa ser repetida.', route: 'api', why: 'Tratamento de erro e nova tentativa ficam na camada de integração.' },
+      { text: 'A consulta de notas está lenta e precisa de um índice novo.', route: 'dados', why: 'Índices são decisão de modelagem e desempenho do banco.' },
+      { text: 'Uma migração precisa adicionar a coluna de status sem perder registros.', route: 'dados', why: 'Migrações preservam o histórico e a integridade dos dados.' },
+      { text: 'Os totais por turma precisam ser calculados direto no banco.', route: 'dados', why: 'Agregações em grande volume são trabalho de consulta.' },
+      { text: 'Dois cadastros iguais precisam ser bloqueados por uma regra de unicidade.', route: 'dados', why: 'A restrição de unicidade garante a consistência na origem.' },
+      { text: 'A página inicial precisa funcionar bem em telas de 390px.', route: 'web', why: 'Responsividade é responsabilidade da interface.' },
+      { text: 'O formulário de contato precisa de rótulos e foco visível.', route: 'web', why: 'Rótulos e foco fazem parte da acessibilidade da interface.' },
+      { text: 'Um componente de lista precisa atualizar sem recarregar a página.', route: 'web', why: 'Estado e atualização de componentes acontecem no front-end.' },
+      { text: 'A página de projeto precisa exibir os cards com boa hierarquia.', route: 'web', why: 'Hierarquia e composição visual são decisões de interface.' }
+    ];
+
+    function shuffle(items) {
+      var copy = items.slice();
+      for (var i = copy.length - 1; i > 0; i -= 1) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function setRoutes(disabled) {
+      each(routeButtons, function (button) {
+        button.disabled = disabled;
+        button.classList.remove('is-right', 'is-wrong');
+      });
+    }
+
+    function renderLives() {
+      if (!livesEl) return;
+      livesEl.textContent = '';
+      for (var i = 0; i < totalLives; i += 1) {
+        var heart = document.createElement('span');
+        heart.className = 'heart' + (i < lives ? '' : ' is-lost');
+        livesEl.appendChild(heart);
+      }
+      livesEl.setAttribute('aria-label', 'Estabilidade: ' + lives + ' de ' + totalLives);
+    }
+
+    function renderProgress() {
+      if (progressEl) progressEl.style.width = Math.min(deploys / target, 1) * 100 + '%';
+    }
+
+    function renderTicket() {
+      var ticket = tickets[ticketIndex];
+      if (!ticket) return;
+      ticketLabel.textContent = 'Ticket ' + (ticketIndex + 1 < 10 ? '0' : '') + (ticketIndex + 1);
+      ticketText.textContent = ticket.text;
+      gameConsole.setAttribute('data-state', 'running');
+      if (statusEl) statusEl.textContent = gameConsole.getAttribute('data-running');
+    }
+
+    function startGame() {
+      running = true;
+      locked = false;
+      deploys = 0;
+      lives = totalLives;
+      ticketIndex = 0;
+      tickets = shuffle(pool).slice(0, 10);
+      gameConsole.setAttribute('data-state', 'running');
+      if (statusEl) statusEl.textContent = gameConsole.getAttribute('data-running');
+      if (feedbackEl) {
+        feedbackEl.textContent = '';
+        feedbackEl.classList.remove('is-ok', 'is-bad');
+      }
+      if (resultEl) resultEl.hidden = true;
+      if (resultEl) resultEl.classList.remove('is-loss');
+      if (restartBtn) restartBtn.hidden = true;
+      if (startBtn) startBtn.hidden = true;
+      renderLives();
+      renderProgress();
+      renderTicket();
+      setRoutes(false);
+      if (routeButtons[0]) routeButtons[0].focus();
+    }
+
+    function finish(win) {
+      running = false;
+      locked = true;
+      setRoutes(true);
+      gameConsole.setAttribute('data-state', win ? 'win' : 'loss');
+      if (statusEl) statusEl.textContent = gameConsole.getAttribute(win ? 'data-win' : 'data-loss');
+      if (resultEl) {
+        resultEl.hidden = false;
+        resultEl.classList.toggle('is-loss', !win);
+      }
+      if (resultTitle) resultTitle.textContent = win ? 'Deploy concluído' : 'Estabilidade zerada';
+      if (resultText) {
+        resultText.textContent = win
+          ? 'Você concluiu ' + target + ' deploys e manteve o sistema no ar.'
+          : 'A estabilidade chegou a zero antes dos ' + target + ' deploys. Tente outra sequência.';
+      }
+      if (restartBtn) {
+        restartBtn.hidden = false;
+      }
+      if (resultEl) resultEl.focus();
+    }
+
+    function answer(route) {
+      if (!running || locked) return;
+      var ticket = tickets[ticketIndex];
+      if (!ticket) return;
+      locked = true;
+      setRoutes(true);
+      var correct = route === ticket.route;
+      if (correct) {
+        deploys += 1;
+        feedbackEl.textContent = 'Rota certa. +1 deploy. ' + ticket.why;
+        feedbackEl.classList.add('is-ok');
+        feedbackEl.classList.remove('is-bad');
+      } else {
+        lives -= 1;
+        feedbackEl.textContent = 'Era ' + routeNames[ticket.route] + '. -1 estabilidade. ' + ticket.why;
+        feedbackEl.classList.add('is-bad');
+        feedbackEl.classList.remove('is-ok');
+      }
+      each(routeButtons, function (button) {
+        if (button.getAttribute('data-route') === route) {
+          button.classList.add(correct ? 'is-right' : 'is-wrong');
+        }
+      });
+      renderLives();
+      renderProgress();
+
+      if (deploys >= target) {
+        finish(true);
+        return;
+      }
+      if (lives <= 0) {
+        finish(false);
+        return;
+      }
+      ticketIndex += 1;
+      if (ticketIndex >= tickets.length) {
+        finish(false);
+        return;
+      }
+      setTimeout(function () {
+        if (!running) return;
+        locked = false;
+        renderTicket();
+        setRoutes(false);
+        if (routeButtons[0]) routeButtons[0].focus();
+      }, 320);
+    }
+
+    each(routeButtons, function (button) {
+      button.addEventListener('click', function () {
+        answer(button.getAttribute('data-route'));
+      });
+    });
+    if (startBtn) startBtn.addEventListener('click', startGame);
+    if (restartBtn) restartBtn.addEventListener('click', startGame);
+
+    renderLives();
+    renderProgress();
+  }
 }());
 </script>
 </body>

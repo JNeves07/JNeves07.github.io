@@ -192,11 +192,37 @@ def validate_data(data: dict[str, Any]) -> list[str]:
             errors.append(f"{path}.url deve ser uma URL http(s)")
         _optional_url(item, "repo_url", errors, path)
         _text_list(item, "tags", errors, path)
+        _text(item, "category", errors, path)
         if not isinstance(item.get("featured"), bool):
             errors.append(f"{path}.featured deve ser booleano")
 
     if not _is_url(data.get("repositories_url")):
         errors.append("repositories_url deve ser uma URL http(s)")
+
+    game = _mapping(data, "game", errors, "dados")
+    if game:
+        for key in (
+            "eyebrow",
+            "title",
+            "lead",
+            "note",
+            "cta",
+            "status_idle",
+            "status_running",
+            "status_win",
+            "status_loss",
+            "target_label",
+            "target",
+        ):
+            _text(game, key, errors, "game")
+        for index, route in enumerate(_items(game, "routes", errors, "game")):
+            path = f"game.routes[{index}]"
+            if not isinstance(route, dict):
+                errors.append(f"{path} deve ser um objeto")
+                continue
+            _text(route, "id", errors, path)
+            _text(route, "label", errors, path)
+            _text(route, "hint", errors, path)
 
     for index, item in enumerate(_items(data, "technologies", errors, "dados")):
         path = f"technologies[{index}]"
@@ -393,7 +419,7 @@ def render_project_card(item: dict[str, Any], index: int) -> str:
     )
     return "\n".join(
         (
-            f'        <article class="project{featured}">',
+            f'        <article class="project{featured}" data-category="{escape(item["category"])}" data-index="{index}">',
             '          <div class="project-chrome" aria-hidden="true">',
             '            <span class="chrome-dots"><i></i><i></i><i></i></span>',
             f'            <span class="chrome-url">{escape(item["name"])}</span>',
@@ -418,13 +444,36 @@ def render_project_card(item: dict[str, Any], index: int) -> str:
     )
 
 
-def render_projects(items: list[dict[str, Any]], *, featured: bool, start: int = 1) -> str:
-    """Renderiza os projetos em destaque ou a lista complementar."""
-    selected = [item for item in items if item["featured"] is featured]
+def render_projects(items: list[dict[str, Any]]) -> str:
+    """Renderiza todos os projetos, com os destaques primeiro."""
+    ordered = [item for item in items if item["featured"]] + [
+        item for item in items if not item["featured"]
+    ]
     return "\n".join(
         render_project_card(item, index)
-        for index, item in enumerate(selected, start)
+        for index, item in enumerate(ordered, start=1)
     )
+
+
+def render_project_filters(items: list[dict[str, Any]]) -> str:
+    """Renderiza os filtros por categoria com a contagem de projetos."""
+    categories = ["Todos"]
+    for item in items:
+        if item["category"] not in categories:
+            categories.append(item["category"])
+    buttons = []
+    for category in categories:
+        count = (
+            len(items)
+            if category == "Todos"
+            else sum(1 for item in items if item["category"] == category)
+        )
+        value = "todos" if category == "Todos" else category
+        buttons.append(
+            f'            <button class="filter-btn" type="button" data-filter="{escape(value)}" '
+            f'aria-pressed="true">{escape(category)} <span>{count}</span></button>'
+        )
+    return "\n".join(buttons)
 
 
 def render_tech_groups(items: list[dict[str, Any]]) -> str:
@@ -539,6 +588,18 @@ def render_contacts(items: list[dict[str, Any]]) -> str:
     )
 
 
+def render_game_routes(items: list[dict[str, Any]]) -> str:
+    """Renderiza os botões de rota do mini jogo."""
+    return "\n".join(
+        f'          <button class="route" type="button" data-route="{escape(item["id"])}">'
+        f'<span class="route-label">{escape(item["label"])}</span>'
+        f'<span class="route-hint">{escape(item["hint"])}</span>'
+        '<span class="route-key" aria-hidden="true">&#8594;</span>'
+        "</button>"
+        for item in items
+    )
+
+
 def render_json_ld(data: dict[str, Any]) -> str:
     """Gera o JSON-LD da pessoa para mecanismos de busca."""
     owner = data["owner"]
@@ -621,12 +682,9 @@ def render(data: dict[str, Any], template: str) -> str:
         "api_card": render_api_card(owner["api_card"]),
         "stats": render_stats(data["stats"]),
         "capabilities": render_capabilities(data["capabilities"]),
-        "featured_projects": render_projects(data["projects"], featured=True),
-        "more_projects": render_projects(
-            data["projects"],
-            featured=False,
-            start=sum(1 for item in data["projects"] if item["featured"]) + 1,
-        ),
+        "project_cards": render_projects(data["projects"]),
+        "project_filters": render_project_filters(data["projects"]),
+        "project_total": escape(str(len(data["projects"]))),
         "repositories_url": escape(data["repositories_url"]),
         "tech_groups": render_tech_groups(data["technologies"]),
         "process": render_process(data["process"]),
@@ -639,6 +697,18 @@ def render(data: dict[str, Any], template: str) -> str:
         "recruiter_lead": escape(data["recruiter"]["lead"]),
         "recruiter_note": escape(data["recruiter"]["note"]),
         "recruiter_items": render_recruiter_items(data["recruiter"]["items"]),
+        "game_eyebrow": escape(data["game"]["eyebrow"]),
+        "game_title": escape(data["game"]["title"]),
+        "game_lead": escape(data["game"]["lead"]),
+        "game_note": escape(data["game"]["note"]),
+        "game_cta": escape(data["game"]["cta"]),
+        "game_status_idle": escape(data["game"]["status_idle"]),
+        "game_status_running": escape(data["game"]["status_running"]),
+        "game_status_win": escape(data["game"]["status_win"]),
+        "game_status_loss": escape(data["game"]["status_loss"]),
+        "game_target_label": escape(data["game"]["target_label"]),
+        "game_target": escape(data["game"]["target"]),
+        "game_routes": render_game_routes(data["game"]["routes"]),
         "contact_intro": escape(data["contact"]["intro"]),
         "contacts": render_contacts(data["contact"]["items"]),
         "year": escape(data["footer"]["year"]),
