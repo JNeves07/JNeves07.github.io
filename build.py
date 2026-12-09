@@ -244,6 +244,14 @@ def validate_data(data: dict[str, Any]) -> list[str]:
 
     _text(data, "languages", errors, "dados")
 
+    for index, item in enumerate(_items(data, "achievements", errors, "dados")):
+        path = f"achievements[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{path} deve ser um objeto")
+            continue
+        _text(item, "rank", errors, path)
+        _text(item, "title", errors, path)
+
     contact = _mapping(data, "contact", errors, "dados")
     if contact:
         _text(contact, "intro", errors, "contact")
@@ -368,17 +376,24 @@ def render_project_card(item: dict[str, Any], index: int) -> str:
     return "\n".join(
         (
             f'        <article class="project{featured}">',
-            '          <div class="project-top">',
-            f'            <span class="project-index">{index:02d}</span>',
-            f"            {metric}",
+            '          <div class="project-chrome" aria-hidden="true">',
+            '            <span class="chrome-dots"><i></i><i></i><i></i></span>',
+            f'            <span class="chrome-url">{escape(item["name"])}</span>',
+            '            <span class="chrome-badge">&#8599;</span>',
             "          </div>",
-            f'          <p class="project-kicker">{escape(item["kicker"])}</p>',
-            f'          <h3>{escape(item["name"])}</h3>',
-            f'          <p class="project-text">{escape(item["description"])}</p>',
-            f'          {render_tags(item["tags"], "tags project-tags")}',
-            '          <div class="project-links">',
-            f'            <a class="project-link" href="{escape(item["url"])}">{escape(item["link_label"])} <span aria-hidden="true">&#8599;</span></a>',
-            f"            {repo_link}",
+            '          <div class="project-body">',
+            '            <div class="project-top">',
+            f'              <span class="project-index">{index:02d}</span>',
+            f"              {metric}",
+            "            </div>",
+            f'            <p class="project-kicker">{escape(item["kicker"])}</p>',
+            f'            <h3>{escape(item["name"])}</h3>',
+            f'            <p class="project-text">{escape(item["description"])}</p>',
+            f'            {render_tags(item["tags"], "tags project-tags")}',
+            '            <div class="project-links">',
+            f'              <a class="project-link" href="{escape(item["url"])}">{escape(item["link_label"])} <span aria-hidden="true">&#8599;</span></a>',
+            f"              {repo_link}",
+            "            </div>",
             "          </div>",
             "        </article>",
         )
@@ -475,6 +490,15 @@ def render_education(items: list[dict[str, Any]]) -> str:
     )
 
 
+def render_achievements(items: list[dict[str, Any]]) -> str:
+    """Renderiza as conquistas acadêmicas."""
+    return "\n".join(
+        f'          <li class="achievement"><span class="achievement-rank">{escape(item["rank"])}</span>'
+        f'<span class="achievement-title">Lugar na {escape(item["title"])}</span></li>'
+        for item in items
+    )
+
+
 def render_contacts(items: list[dict[str, Any]]) -> str:
     """Renderiza a lista de contatos como cartões."""
     return "\n".join(
@@ -515,6 +539,10 @@ def render_json_ld(data: dict[str, Any]) -> str:
         "sameAs": [owner["links"]["github"], owner["links"]["linkedin"]],
         "worksFor": {"@type": "Organization", "name": owner["api_card"]["onde"]},
         "knowsAbout": knows,
+        "award": [
+            f'{item["rank"]} lugar na {item["title"]}'
+            for item in data.get("achievements", [])
+        ],
     }
     text = json.dumps(payload, ensure_ascii=False, indent=2)
     return text.replace("</", "<\\/")
@@ -568,6 +596,7 @@ def render(data: dict[str, Any], template: str) -> str:
         "experience": render_experience(data["experience"]),
         "education": render_education(data["education"]),
         "languages": escape(data["languages"]),
+        "achievements": render_achievements(data["achievements"]),
         "contact_intro": escape(data["contact"]["intro"]),
         "contacts": render_contacts(data["contact"]["items"]),
         "year": escape(data["footer"]["year"]),

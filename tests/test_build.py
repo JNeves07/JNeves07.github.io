@@ -53,6 +53,9 @@ class BuildTests(unittest.TestCase):
             "UniApp-StudyHub",
             'href="curriculo-joao-marcelo.pdf"',
             "https://github.com/JNeves07",
+            "1º",
+            "Lugar na MIC UniFacema",
+            "Lugar na Hackathon UniFacema",
             'name="viewport" content="width=device-width, initial-scale=1"',
             'property="og:image"',
             'rel="canonical"',
@@ -74,6 +77,7 @@ class BuildTests(unittest.TestCase):
         payload = json.loads(match.group(1))
         self.assertEqual(payload["@type"], "Person")
         self.assertEqual(payload["name"], "João Marcelo Neves de Lima")
+        self.assertIn("1º lugar na MIC UniFacema", payload["award"])
 
     def test_seo_files_are_present(self) -> None:
         robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
