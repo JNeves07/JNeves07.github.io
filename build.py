@@ -135,6 +135,8 @@ def validate_data(data: dict[str, Any]) -> list[str]:
     if owner:
         for key in ("name", "short_name", "role", "lead", "availability", "location"):
             _text(owner, key, errors, "owner")
+        for key in ("availability_short", "photo", "photo_alt"):
+            _text(owner, key, errors, "owner")
         if not _is_resume(owner.get("resume")):
             errors.append("owner.resume deve ser um PDF relativo ou URL http(s)")
 
@@ -252,6 +254,18 @@ def validate_data(data: dict[str, Any]) -> list[str]:
         _text(item, "rank", errors, path)
         _text(item, "title", errors, path)
 
+    recruiter = _mapping(data, "recruiter", errors, "dados")
+    if recruiter:
+        _text(recruiter, "lead", errors, "recruiter")
+        _text(recruiter, "note", errors, "recruiter")
+        for index, item in enumerate(_items(recruiter, "items", errors, "recruiter")):
+            path = f"recruiter.items[{index}]"
+            if not isinstance(item, dict):
+                errors.append(f"{path} deve ser um objeto")
+                continue
+            _text(item, "label", errors, path)
+            _text(item, "text", errors, path)
+
     contact = _mapping(data, "contact", errors, "dados")
     if contact:
         _text(contact, "intro", errors, "contact")
@@ -324,11 +338,15 @@ def render_api_card(card: dict[str, Any]) -> str:
 
 def render_stats(items: list[dict[str, Any]]) -> str:
     """Renderiza a faixa de métricas."""
-    return "\n".join(
-        f'        <div class="stat"><strong>{escape(item["value"])}</strong>'
-        f'<span>{escape(item["label"])}</span></div>'
-        for item in items
-    )
+    cards = []
+    for item in items:
+        value = escape(item["value"])
+        count = f' data-count="{value}"' if value.isdigit() else ""
+        cards.append(
+            f'        <div class="stat"><strong{count}>{value}</strong>'
+            f'<span>{escape(item["label"])}</span></div>'
+        )
+    return "\n".join(cards)
 
 
 def render_tags(tags: list[str], class_name: str = "tags") -> str:
@@ -499,6 +517,19 @@ def render_achievements(items: list[dict[str, Any]]) -> str:
     )
 
 
+def render_recruiter_items(items: list[dict[str, Any]]) -> str:
+    """Renderiza o checklist da triagem para recrutadores."""
+    rows = []
+    for index, item in enumerate(items):
+        rows.append(
+            f'          <li class="screening-item" style="--i:{index}">'
+            '<span class="screening-check" aria-hidden="true"></span>'
+            f'<div><span class="screening-label">{escape(item["label"])}</span>'
+            f'<p>{escape(item["text"])}</p></div></li>'
+        )
+    return "\n".join(rows)
+
+
 def render_contacts(items: list[dict[str, Any]]) -> str:
     """Renderiza a lista de contatos como cartões."""
     return "\n".join(
@@ -538,6 +569,7 @@ def render_json_ld(data: dict[str, Any]) -> str:
         "address": address,
         "sameAs": [owner["links"]["github"], owner["links"]["linkedin"]],
         "worksFor": {"@type": "Organization", "name": owner["api_card"]["onde"]},
+        "image": site.get("canonical", "").rstrip("/") + "/" + owner["photo"],
         "knowsAbout": knows,
         "award": [
             f'{item["rank"]} lugar na {item["title"]}'
@@ -571,8 +603,15 @@ def render(data: dict[str, Any], template: str) -> str:
         "role": escape(owner["role"]),
         "lead": escape(owner["lead"]),
         "availability": escape(owner["availability"]),
+        "availability_short": escape(owner["availability_short"]),
         "location": escape(owner["location"]),
+        "photo": escape(owner["photo"]),
+        "photo_alt": escape(owner["photo_alt"]),
         "resume": escape(owner["resume"]),
+        "email_href": escape(owner["links"]["email"]),
+        "whatsapp_href": escape(owner["links"]["whatsapp"]),
+        "linkedin_href": escape(owner["links"]["linkedin"]),
+        "github_href": escape(owner["links"]["github"]),
         "hero_eyebrow": escape(hero["eyebrow"]),
         "hero_line1": escape(hero["title_line1"]),
         "hero_line2": escape(hero["title_line2"]),
@@ -597,6 +636,9 @@ def render(data: dict[str, Any], template: str) -> str:
         "education": render_education(data["education"]),
         "languages": escape(data["languages"]),
         "achievements": render_achievements(data["achievements"]),
+        "recruiter_lead": escape(data["recruiter"]["lead"]),
+        "recruiter_note": escape(data["recruiter"]["note"]),
+        "recruiter_items": render_recruiter_items(data["recruiter"]["items"]),
         "contact_intro": escape(data["contact"]["intro"]),
         "contacts": render_contacts(data["contact"]["items"]),
         "year": escape(data["footer"]["year"]),

@@ -2,8 +2,8 @@
   "site": {
     "language": "pt-BR",
     "title": "João Marcelo | Desenvolvedor Full-Stack e Engenheiro de Software",
-    "description": "Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). PHP, Laravel, Python, C#/.NET, React, Docker, APIs REST e ML aplicado, com projetos publicados, testes, CI e deploy.",
-    "keywords": "João Marcelo, desenvolvedor full-stack, PHP, Laravel, Python, FastAPI, C#, .NET, React, Docker, APIs REST, PostgreSQL, MySQL, Machine Learning, observabilidade, feature flags, pagamentos, portfólio",
+    "description": "Portfólio de João Marcelo Neves de Lima, desenvolvedor full-stack em Caxias (MA). Sistemas institucionais com PHP, Laravel, C#/ASP.NET Core, Python, React, Docker, APIs REST, testes automatizados, CI e deploy.",
+    "keywords": "João Marcelo, desenvolvedor full-stack, PHP, Laravel, Python, FastAPI, C#, ASP.NET Core, React, Docker, APIs REST, PostgreSQL, MySQL, Machine Learning, observabilidade, feature flags, pagamentos, portfólio",
     "canonical": "https://jneves07.github.io/",
     "og_image": "https://jneves07.github.io/og-image.png",
     "theme_color": "#05081C"
@@ -18,9 +18,12 @@
     "name": "João Marcelo Neves de Lima",
     "short_name": "João Marcelo",
     "role": "Desenvolvedor full-stack e engenheiro de software",
-    "lead": "Desenvolvo sistemas institucionais de ponta a ponta com PHP, Laravel, Docker e React na Fábrica de Software do UniFacema. Curso Engenharia de Software e ADS e publico projetos com testes, integração contínua e deploy — de APIs em FastAPI a aplicativos .NET MAUI.",
+    "lead": "Desenvolvo sistemas institucionais de ponta a ponta com PHP, Laravel, Docker e React na Fábrica de Software do UniFacema. Curso Engenharia de Software e ADS e publico projetos com testes, integração contínua e deploy: de APIs em FastAPI a aplicativos .NET MAUI.",
     "availability": "Aberto a estágio e vaga júnior em desenvolvimento full-stack",
+    "availability_short": "Aberto a oportunidades",
     "location": "Caxias, Maranhão, Brasil",
+    "photo": "joao-marcelo.jpg",
+    "photo_alt": "Retrato de João Marcelo, desenvolvedor full-stack, de braços cruzados",
     "resume": "curriculo-joao-marcelo.pdf",
     "links": {
       "github": "https://github.com/JNeves07",
@@ -47,6 +50,10 @@
     }
   },
   "nav": [
+    {
+      "label": "Triagem",
+      "href": "#triagem"
+    },
     {
       "label": "Serviços",
       "href": "#servicos"
@@ -239,7 +246,7 @@
     {
       "name": "Nebula",
       "kicker": "Plataforma acadêmica modular",
-      "description": "Produto full-stack em .NET 10 com seis contextos — identidade, acadêmico, marketplace, grupos, avaliação e agenda — em um monólito modular com Clean Architecture, JWT, EF Core, testes e Docker. Site do projeto publicado no GitHub Pages.",
+      "description": "Produto full-stack em .NET 10 com seis contextos: identidade, acadêmico, marketplace, grupos, avaliação e agenda. Monólito modular com Clean Architecture, JWT, EF Core, testes e Docker. Site do projeto publicado no GitHub Pages.",
       "url": "https://jneves07.github.io/Nebula/",
       "repo_url": "https://github.com/JNeves07/Nebula",
       "link_label": "Ver site",
@@ -339,7 +346,7 @@
       "featured": false
     },
     {
-      "name": "Astraverso — Loja Oficial",
+      "name": "Astraverso · Loja Oficial",
       "kicker": "Loja e universo literário",
       "description": "Loja estática do universo de Alycia Carvalho, com catálogo de e-books e edição física, lembranças sinalizadas em pré-venda, sacola local e pedido por WhatsApp ou e-mail. Visual editorial em ciano, Astro 5 e GitHub Pages.",
       "url": "https://jneves07.github.io/astraverso/",
@@ -392,60 +399,38 @@
   "repositories_url": "https://github.com/JNeves07?tab=repositories",
   "technologies": [
     {
-      "category": "Linguagens & Front-end",
+      "category": "Back-end & APIs",
       "items": [
-        "HTML5",
-        "CSS3",
+        "PHP",
+        "Laravel",
+        "C#",
+        "ASP.NET Core",
+        "Python",
+        "FastAPI",
+        "APIs REST"
+      ]
+    },
+    {
+      "category": "Front-end",
+      "items": [
         "JavaScript",
         "TypeScript",
         "React",
-        "Bootstrap",
-        "Tailwind CSS",
-        "PHP",
-        "C#"
+        "HTML5",
+        "CSS3"
       ]
     },
     {
-      "category": "APIs & Dados",
+      "category": "Dados, infra & qualidade",
       "items": [
-        "Laravel",
-        "ASP.NET Core",
-        "FastAPI",
-        ".NET",
-        "Python",
-        "APIs REST",
-        "MySQL",
         "PostgreSQL",
-        "pgvector",
+        "MySQL",
         "SQLite",
-        "Machine Learning",
-        "Inferência causal"
-      ]
-    },
-    {
-      "category": "Infra & Ferramentas",
-      "items": [
         "Docker",
-        "Docker Compose",
-        "Linux",
-        "Nginx",
         "Git",
         "GitHub Actions",
-        "Vercel"
-      ]
-    },
-    {
-      "category": "Práticas",
-      "items": [
-        "Testes automatizados",
-        "Acessibilidade",
-        "Kanban",
-        "Análise de dados",
-        "IoT",
-        "Observabilidade",
-        "Cibersegurança",
-        "Pentest",
-        "Análise de malware"
+        "Linux",
+        "Testes automatizados"
       ]
     }
   ],
@@ -518,6 +503,32 @@
       "title": "Hackathon UniFacema"
     }
   ],
+  "recruiter": {
+    "lead": "O essencial para a sua avaliação, em menos de um minuto. Sem cadastro e sem rodeio.",
+    "note": "Resumo baseado apenas no que está publicado no portfólio e no currículo.",
+    "items": [
+      {
+        "label": "Formação",
+        "text": "Engenharia de Software (7º período) e Análise e Desenvolvimento de Sistemas (4º)."
+      },
+      {
+        "label": "Experiência",
+        "text": "Fábrica de Software da UniFacema, com sistemas institucionais, APIs REST e interfaces web."
+      },
+      {
+        "label": "Conquistas",
+        "text": "1º lugar na MIC UniFacema e 2º lugar na Hackathon UniFacema."
+      },
+      {
+        "label": "Stack essencial",
+        "text": "PHP, Laravel, C#, ASP.NET Core, Python, FastAPI, React, Docker e SQL."
+      },
+      {
+        "label": "Disponibilidade",
+        "text": "Estágio ou vaga júnior em desenvolvimento full-stack. Caxias, Maranhão."
+      }
+    ]
+  },
   "contact": {
     "intro": "Estou aberto a estágio e vaga júnior em desenvolvimento full-stack, engenharia de software ou dados. Respondo e-mails e mensagens sobre projetos, oportunidades e colaboração.",
     "items": [

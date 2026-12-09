@@ -1,6 +1,6 @@
-# Portfólio — João Marcelo
+# Portfólio  -  João Marcelo
 
-Portfólio estático de **João Marcelo Neves de Lima**, engenheiro de software e desenvolvedor back-end. O site publicado no GitHub Pages é gerado a partir de dados em JSON e de um template HTML, usando apenas a biblioteca padrão do Python.
+Portfólio estático de **João Marcelo Neves de Lima**, engenheiro de software e desenvolvedor full-stack. O site publicado no GitHub Pages é gerado a partir de dados em JSON e de um template HTML, usando apenas a biblioteca padrão do Python.
 
 O currículo [`curriculo-joao-marcelo.pdf`](curriculo-joao-marcelo.pdf) faz parte do site e é mantido sem alterações pelo gerador.
 
@@ -8,14 +8,14 @@ O kit de perfil [`linkedin-kit.pdf`](linkedin-kit.pdf) reúne headline, seção 
 
 ## Tecnologias
 
-- **Python 3.15** (compatível com 3.13) — leitura de JSON, validação, escape e renderização com `string.Template`.
-- **HTML5 e CSS3** — layout responsivo, sem frameworks de front-end e sem JavaScript.
-- **GitHub Pages** — publicação do `index.html` na raiz do repositório.
-- **Docker** — build reproduce o ambiente Python 3.15 em qualquer máquina.
-- **GitHub Actions** — testes, checagem do HTML versionado e upload do site como artifact.
-- **`unittest`** — testes embutidos na biblioteca padrão, sem `pip install`.
+- **Python 3.15** (compatível com 3.13)  -  leitura de JSON, validação, escape e renderização com `string.Template`.
+- **HTML5, CSS3 e JavaScript**  -  layout responsivo, sem frameworks de front-end. O JavaScript é opcional e cuida de revelações no scroll, contadores, scrollspy e do checklist animado da triagem.
+- **GitHub Pages**  -  publicação do `index.html` na raiz do repositório.
+- **Docker**  -  build reproduce o ambiente Python 3.15 em qualquer máquina.
+- **GitHub Actions**  -  testes, checagem do HTML versionado e upload do site como artifact.
+- **`unittest`**  -  testes embutidos na biblioteca padrão, sem `pip install`.
 
-Stack apresentada no portfólio: **PHP/Laravel, Python/FastAPI, C#/.NET, Docker, APIs REST, PostgreSQL, MySQL e acessibilidade**.
+Stack apresentada no portfólio: **PHP/Laravel, Python/FastAPI, C#/ASP.NET Core, React, Docker, APIs REST, PostgreSQL, MySQL e testes automatizados**.
 
 ## Pré-requisitos
 
@@ -37,6 +37,7 @@ Stack apresentada no portfólio: **PHP/Laravel, Python/FastAPI, C#/.NET, Docker,
 │   └── test_build.py              # Testes unittest do gerador
 ├── build.py                       # CLI que gera index.html na raiz
 ├── index.html                     # Site versionado, servido pelo GitHub Pages
+├── joao-marcelo.jpg               # Foto usada no hero, na triagem e no JSON-LD
 ├── og-image.png                   # Imagem de compartilhamento (1200 × 630 px)
 ├── robots.txt                     # Indexação e referência ao sitemap
 ├── sitemap.xml                    # URLs publicadas no GitHub Pages
@@ -105,15 +106,15 @@ Acesse <http://localhost:8000>. O nome da pasta não importa: o servidor serve `
 
 O template inclui título e descrição únicos, `canonical`, Open Graph, Twitter Card, `theme-color`, favicon em SVG e JSON-LD do tipo `Person`. A raiz do repositório publica `robots.txt`, `sitemap.xml` e a imagem `og-image.png` usada no compartilhamento.
 
-A página usa HTML semântico, link para pular ao conteúdo, foco visível, contraste adequado e respeito a `prefers-reduced-motion`, sem depender de JavaScript para navegar.
+A página usa HTML semântico, link para pular ao conteúdo, foco visível, contraste adequado e respeito a `prefers-reduced-motion`. Toda a navegação funciona sem JavaScript; as animações são progressivas e desligadas automaticamente para quem prefere menos movimento.
 
 ## Kit LinkedIn
 
 O kit reúne os textos do perfil profissional em um PDF A4 de oito páginas, com blocos prontos para copiar e links clicáveis:
 
-- [`linkedin-kit.pdf`](linkedin-kit.pdf) — versão diagramada, com capa e checklist.
-- [`linkedin-kit.txt`](linkedin-kit.txt) — mesmo conteúdo em texto puro, para colar sem quebras de linha.
-- [`linkedin-banner.png`](linkedin-banner.png) — banner de 1584 × 396 px.
+- [`linkedin-kit.pdf`](linkedin-kit.pdf)  -  versão diagramada, com capa e checklist.
+- [`linkedin-kit.txt`](linkedin-kit.txt)  -  mesmo conteúdo em texto puro, para colar sem quebras de linha.
+- [`linkedin-banner.png`](linkedin-banner.png)  -  banner de 1584 × 396 px.
 
 Todo o conteúdo parte do currículo e dos repositórios públicos. Datas, vínculos e resultados não foram inventados.
 
