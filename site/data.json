@@ -6,13 +6,13 @@
     "keywords": "João Marcelo, desenvolvedor full-stack, PHP, Laravel, Python, FastAPI, C#, ASP.NET Core, React, Docker, APIs REST, PostgreSQL, MySQL, Machine Learning, observabilidade, feature flags, pagamentos, portfólio",
     "canonical": "https://jneves07.github.io/",
     "og_image": "https://jneves07.github.io/og-image.png",
-    "theme_color": "#05081C"
+    "theme_color": "#0B0F2B"
   },
   "hero": {
-    "eyebrow": "// Engenharia de Software · Caxias, MA",
+    "eyebrow": "// Engenharia de Software · Produtos SaaS · Caxias, MA",
     "title_line1": "João Marcelo",
     "title_line2": "Neves de Lima",
-    "support": "Sistemas que organizam dados, reduzem trabalho manual e entram em produção com testes, CI e deploy."
+    "support": "Produtos digitais que organizam dados, reduzem trabalho manual e entram em produção com testes, segurança e deploy."
   },
   "owner": {
     "name": "João Marcelo Neves de Lima",
@@ -81,11 +81,11 @@
   ],
   "stats": [
     {
-      "value": "20",
+      "value": "22",
       "label": "repositórios públicos"
     },
     {
-      "value": "14",
+      "value": "16",
       "label": "projetos publicados"
     },
     {
@@ -93,7 +93,7 @@
       "label": "testes no Juris-Lab"
     },
     {
-      "value": "47",
+      "value": "54",
       "label": "testes no Nebula"
     }
   ],
@@ -146,6 +146,91 @@
   ],
   "projects": [
     {
+      "name": "Juris-Lab",
+      "kicker": "Pesquisa jurídica que entende português",
+      "description": "Reúne decisões judiciais em um só lugar e encontra trechos parecidos com o caso que você está estudando. Você pesquisa em português, salva pastas, cria tags e volta depois sem perder o contexto.",
+      "url": "https://juris-lab-beryl.vercel.app",
+      "repo_url": "https://github.com/JNeves07/Juris-Lab",
+      "link_label": "Testar demo",
+      "tags": [
+        "FastAPI",
+        "PostgreSQL",
+        "pgvector",
+        "SQLite",
+        "Vercel"
+      ],
+      "metric": "Demo pública · 123 testes",
+      "featured": true,
+      "category": "Plataformas",
+      "audience": "Para escritórios de advocacia, departamentos jurídicos e estudantes de Direito.",
+      "accent": "cherry",
+      "saas": true
+    },
+    {
+      "name": "VariantScope",
+      "kicker": "Informação genética com fonte em cada afirmação",
+      "description": "Recebe uma alteração genética, como BRAF V600E, e monta um resumo com o que bases públicas dizem, quais estudos existem e de onde cada informação veio. Não dá diagnóstico nem recomenda tratamento.",
+      "url": "https://variant-scope.vercel.app",
+      "repo_url": "https://github.com/JNeves07/VariantScope",
+      "link_label": "Testar demo",
+      "tags": [
+        "FastAPI",
+        "Docker",
+        "Vercel",
+        "ClinVar",
+        "PubMed"
+      ],
+      "metric": "Demo pública · 56 testes",
+      "featured": true,
+      "category": "APIs e dados",
+      "audience": "Para laboratórios, equipes de pesquisa clínica e profissionais que precisam conferir evidências.",
+      "accent": "toxic",
+      "saas": true
+    },
+    {
+      "name": "SutuLab",
+      "kicker": "Treino de sutura em 3D com avaliação objetiva",
+      "description": "Simula uma sutura em 3D no computador ou em óculos VR e avalia o gesto por critérios como precisão, tensão e número de tentativas. O instrutor acompanha a turma, exporta o histórico e compara a evolução de cada aluno.",
+      "audience": "Para faculdades de Medicina, hospitais e centros de simulação e treinamento.",
+      "url": "https://jneves07.github.io/SutuLab-V1/",
+      "repo_url": "https://github.com/JNeves07/SutuLab-V1",
+      "link_label": "Testar demo",
+      "tags": [
+        "Three.js",
+        "WebXR",
+        "Quest 3S",
+        "Avaliação por rubrica",
+        "Offline"
+      ],
+      "metric": "Demo no navegador · 17 testes",
+      "featured": true,
+      "category": "Plataformas",
+      "accent": "aqua",
+      "saas": true
+    },
+    {
+      "name": "Nebula",
+      "kicker": "A rotina acadêmica inteira em um só lugar",
+      "description": "Conecta matrícula, notas, materiais, grupos de estudo, avaliações e prazos do semestre. O aluno vê a própria rotina; a instituição acompanha o todo sem pedir a mesma informação em sistemas diferentes.",
+      "url": "https://jneves07.github.io/Nebula/",
+      "repo_url": "https://github.com/JNeves07/Nebula",
+      "link_label": "Conhecer o produto",
+      "tags": [
+        ".NET 10",
+        "ASP.NET Core",
+        "EF Core",
+        "JWT",
+        "SQLite",
+        "Docker"
+      ],
+      "metric": "Site público · 54 testes",
+      "featured": true,
+      "category": "Plataformas",
+      "audience": "Para faculdades, escolas técnicas e equipes de secretaria acadêmica.",
+      "accent": "indigo",
+      "saas": true
+    },
+    {
       "name": "Ariadne",
       "kicker": "Auditoria arquitetural de código Python",
       "description": "Reconstrói o grafo de dependências, detecta ciclos, violações de camada, núcleo instável e acoplamento semântico escondido. Análise lexical determinística, com embeddings opcionais e relatório em JSON ou Mermaid.",
@@ -160,7 +245,7 @@
         "Docker"
       ],
       "metric": "15 testes · CI",
-      "featured": true,
+      "featured": false,
       "category": "APIs e dados"
     },
     {
@@ -178,7 +263,7 @@
         "Docker"
       ],
       "metric": "13 testes · CI",
-      "featured": true,
+      "featured": false,
       "category": "APIs e dados"
     },
     {
@@ -196,7 +281,7 @@
         "Docker"
       ],
       "metric": "9 testes · CI",
-      "featured": true,
+      "featured": false,
       "category": "APIs e dados"
     },
     {
@@ -214,7 +299,7 @@
         "Docker"
       ],
       "metric": "21 testes · CI",
-      "featured": true,
+      "featured": false,
       "category": "APIs e dados"
     },
     {
@@ -232,7 +317,7 @@
         "Docker"
       ],
       "metric": "18 testes · CI",
-      "featured": true,
+      "featured": false,
       "category": "APIs e dados"
     },
     {
@@ -250,62 +335,7 @@
         "Docker"
       ],
       "metric": "17 testes · CI",
-      "featured": true,
-      "category": "APIs e dados"
-    },
-    {
-      "name": "Nebula",
-      "kicker": "Plataforma acadêmica modular",
-      "description": "Produto full-stack em .NET 10 com seis contextos: identidade, acadêmico, marketplace, grupos, avaliação e agenda. Monólito modular com Clean Architecture, JWT, EF Core, testes e Docker. Site do projeto publicado no GitHub Pages.",
-      "url": "https://jneves07.github.io/Nebula/",
-      "repo_url": "https://github.com/JNeves07/Nebula",
-      "link_label": "Ver site",
-      "tags": [
-        ".NET 10",
-        "ASP.NET Core",
-        "EF Core",
-        "JWT",
-        "SQLite",
-        "Docker"
-      ],
-      "metric": "47 testes automatizados",
-      "featured": true,
-      "category": "Plataformas"
-    },
-    {
-      "name": "Juris-Lab",
-      "kicker": "Busca e organização de jurisprudência",
-      "description": "Aplicação full-stack para busca em português, curadoria e rastreabilidade de decisões judiciais. Filtros combináveis, pastas, tags e anotações, com API FastAPI em SQLite ou PostgreSQL + pgvector.",
-      "url": "https://juris-lab-beryl.vercel.app",
-      "repo_url": "https://github.com/JNeves07/Juris-Lab",
-      "link_label": "Abrir aplicação",
-      "tags": [
-        "FastAPI",
-        "PostgreSQL",
-        "pgvector",
-        "SQLite",
-        "Vercel"
-      ],
-      "metric": "123 testes automatizados",
-      "featured": true,
-      "category": "Plataformas"
-    },
-    {
-      "name": "VariantScope",
-      "kicker": "Evidências de variantes genômicas",
-      "description": "Brief rastreável que cruza ClinVar, literatura PubMed graduada por nível de evidência e ensaios do ClinicalTrials.gov. Cada afirmação aponta para PMID, NCT ou rsID, sem emitir conclusão médica.",
-      "url": "https://variant-scope.vercel.app",
-      "repo_url": "https://github.com/JNeves07/VariantScope",
-      "link_label": "Abrir aplicação",
-      "tags": [
-        "FastAPI",
-        "Docker",
-        "Vercel",
-        "ClinVar",
-        "PubMed"
-      ],
-      "metric": "cache TTL e modo demo offline",
-      "featured": true,
+      "featured": false,
       "category": "APIs e dados"
     },
     {

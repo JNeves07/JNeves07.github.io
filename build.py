@@ -195,6 +195,11 @@ def validate_data(data: dict[str, Any]) -> list[str]:
         _text(item, "category", errors, path)
         if not isinstance(item.get("featured"), bool):
             errors.append(f"{path}.featured deve ser booleano")
+        accent = item.get("accent")
+        if accent is not None and accent not in {"indigo", "cherry", "toxic", "aqua"}:
+            errors.append(f"{path}.accent deve ser indigo, cherry, toxic ou aqua")
+        if "audience" in item and not _is_text(item.get("audience")):
+            errors.append(f"{path}.audience deve ser um texto não vazio")
 
     if not _is_url(data.get("repositories_url")):
         errors.append("repositories_url deve ser uma URL http(s)")
@@ -406,9 +411,16 @@ def render_capabilities(items: list[dict[str, Any]]) -> str:
 def render_project_card(item: dict[str, Any], index: int) -> str:
     """Renderiza um cartão de projeto."""
     featured = " is-featured" if item["featured"] else ""
+    accent = escape(item.get("accent") or "indigo")
     metric = (
         f'<span class="project-metric">{escape(item["metric"])}</span>'
         if item.get("metric")
+        else ""
+    )
+    badge = '<span class="project-badge">SaaS</span>' if item.get("saas") else ""
+    audience = (
+        f'<p class="project-audience">{escape(item["audience"])}</p>'
+        if item.get("audience")
         else ""
     )
     repo = item.get("repo_url")
@@ -419,7 +431,7 @@ def render_project_card(item: dict[str, Any], index: int) -> str:
     )
     return "\n".join(
         (
-            f'        <article class="project{featured}" data-category="{escape(item["category"])}" data-index="{index}">',
+            f'        <article class="project{featured}" data-accent="{accent}" data-category="{escape(item["category"])}" data-index="{index}">',
             '          <div class="project-chrome" aria-hidden="true">',
             '            <span class="chrome-dots"><i></i><i></i><i></i></span>',
             f'            <span class="chrome-url">{escape(item["name"])}</span>',
@@ -428,11 +440,12 @@ def render_project_card(item: dict[str, Any], index: int) -> str:
             '          <div class="project-body">',
             '            <div class="project-top">',
             f'              <span class="project-index">{index:02d}</span>',
-            f"              {metric}",
+            f'              <span class="project-flags">{badge}{metric}</span>',
             "            </div>",
             f'            <p class="project-kicker">{escape(item["kicker"])}</p>',
             f'            <h3>{escape(item["name"])}</h3>',
             f'            <p class="project-text">{escape(item["description"])}</p>',
+            f"            {audience}",
             f'            {render_tags(item["tags"], "tags project-tags")}',
             '            <div class="project-links">',
             f'              <a class="project-link" href="{escape(item["url"])}">{escape(item["link_label"])} <span aria-hidden="true">&#8599;</span></a>',
