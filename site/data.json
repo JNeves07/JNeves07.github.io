@@ -89,7 +89,7 @@
       "label": "projetos publicados"
     },
     {
-      "value": "123",
+      "value": "125",
       "label": "testes no Juris-Lab"
     },
     {
@@ -159,7 +159,7 @@
         "SQLite",
         "Vercel"
       ],
-      "metric": "Demo pública · 123 testes",
+      "metric": "Demo pública · 125 testes",
       "featured": true,
       "category": "Plataformas",
       "audience": "Para escritórios de advocacia, departamentos jurídicos e estudantes de Direito.",
@@ -180,7 +180,7 @@
         "ClinVar",
         "PubMed"
       ],
-      "metric": "Demo pública · 56 testes",
+      "metric": "Demo pública · 62 testes",
       "featured": true,
       "category": "APIs e dados",
       "audience": "Para laboratórios, equipes de pesquisa clínica e profissionais que precisam conferir evidências.",
@@ -212,9 +212,9 @@
       "name": "Nebula",
       "kicker": "A rotina acadêmica inteira em um só lugar",
       "description": "Conecta matrícula, notas, materiais, grupos de estudo, avaliações e prazos do semestre. O aluno vê a própria rotina; a instituição acompanha o todo sem pedir a mesma informação em sistemas diferentes.",
-      "url": "https://jneves07.github.io/Nebula/",
+      "url": "https://jneves07.github.io/Nebula/demo.html",
       "repo_url": "https://github.com/JNeves07/Nebula",
-      "link_label": "Conhecer o produto",
+      "link_label": "Testar prévia",
       "tags": [
         ".NET 10",
         "ASP.NET Core",
@@ -223,7 +223,7 @@
         "SQLite",
         "Docker"
       ],
-      "metric": "Site público · 54 testes",
+      "metric": "Prévia interativa · 54 testes",
       "featured": true,
       "category": "Plataformas",
       "audience": "Para faculdades, escolas técnicas e equipes de secretaria acadêmica.",
