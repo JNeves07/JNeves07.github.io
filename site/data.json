@@ -81,11 +81,11 @@
   ],
   "stats": [
     {
-      "value": "22",
+      "value": "23",
       "label": "repositórios públicos"
     },
     {
-      "value": "16",
+      "value": "18",
       "label": "projetos publicados"
     },
     {
@@ -231,6 +231,65 @@
       "saas": true
     },
     {
+      "name": "AegisTwin Core",
+      "kicker": "Decisão de risco para APIs com quarentena",
+      "description": "Console que simula o núcleo de decisão do AegisTwin Core. Um grafo de intenção calcula a entropia da sessão e desvia para um gêmeo digital isolado quando o risco passa do limiar. Roda no navegador, com execução passo a passo e exportação em JSON.",
+      "audience": "Para equipes de segurança e plataforma que testam políticas de contenção antes da produção.",
+      "url": "https://jneves07.github.io/AegisTwin-Demo/",
+      "repo_url": "https://github.com/JNeves07/AegisTwin-Demo",
+      "link_label": "Testar demo",
+      "tags": [
+        "JavaScript",
+        "Cadeia de Markov",
+        "Entropia",
+        "Segurança de APIs"
+      ],
+      "metric": "Demo no navegador · 10 testes",
+      "featured": true,
+      "category": "APIs e dados",
+      "accent": "aqua",
+      "saas": true
+    },
+    {
+      "name": "Retinova",
+      "kicker": "Triagem de retina com decisão conformal",
+      "description": "Percorre o fluxo de triagem de retinopatia diabética: consentimento, captura guiada, checagem de qualidade e classificação offline. A regra conformal só decide quando há confiança; caso contrário, responde não sei e encaminha para o especialista.",
+      "audience": "Para equipes de saúde e pesquisa que avaliam apoio à triagem no ponto de cuidado.",
+      "url": "https://jneves07.github.io/Retinova-Demo/",
+      "repo_url": "https://github.com/JNeves07/Retinova-Demo",
+      "link_label": "Testar demo",
+      "tags": [
+        "JavaScript",
+        "Predição conformal",
+        "Saúde",
+        "Offline"
+      ],
+      "metric": "Demo de interface · 12 testes",
+      "featured": true,
+      "category": "Plataformas",
+      "accent": "indigo",
+      "saas": true
+    },
+    {
+      "name": "TrilhaCerta",
+      "kicker": "Tutor adaptativo inclusivo",
+      "description": "Ajusta o que estudar com rastreamento BKT e como apresentar com preferências escolhidas pela pessoa, sem inferir diagnóstico. Funciona offline e por SMS, com jogo de missões, painel do professor e API FastAPI opcional.",
+      "url": "https://jneves07.github.io/TrilhaCerta/",
+      "repo_url": "https://github.com/JNeves07/TrilhaCerta",
+      "link_label": "Ver produto",
+      "tags": [
+        "PWA",
+        "FastAPI",
+        "Offline",
+        "Acessibilidade"
+      ],
+      "metric": "Demo online · 51 testes",
+      "featured": true,
+      "category": "Plataformas",
+      "accent": "indigo",
+      "saas": true
+    },
+    {
       "name": "Ariadne",
       "kicker": "Auditoria arquitetural de código Python",
       "description": "Reconstrói o grafo de dependências, detecta ciclos, violações de camada, núcleo instável e acoplamento semântico escondido. Análise lexical determinística, com embeddings opcionais e relatório em JSON ou Mermaid.",
@@ -371,23 +430,6 @@
         "Docker"
       ],
       "metric": "API, app multiplataforma e CI",
-      "featured": false,
-      "category": "Plataformas"
-    },
-    {
-      "name": "TrilhaCerta",
-      "kicker": "Tutor adaptativo inclusivo",
-      "description": "MVP para a 3ª temporada do Sebrae Supernova. Ajusta o que estudar com rastreamento BKT e como apresentar com preferências escolhidas pela pessoa, sem inferir diagnóstico. PWA offline, painel do professor e API FastAPI.",
-      "url": "https://jneves07.github.io/TrilhaCerta/",
-      "repo_url": "https://github.com/JNeves07/TrilhaCerta",
-      "link_label": "Ver produto",
-      "tags": [
-        "PWA",
-        "FastAPI",
-        "Offline",
-        "Acessibilidade"
-      ],
-      "metric": "48 testes · Lighthouse 100",
       "featured": false,
       "category": "Plataformas"
     },
