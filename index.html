@@ -230,6 +230,8 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#A9A2E8 42%,
 .project[data-accent="toxic"]{--acc:#6E8D3A;--acc-2:#BFE766;--acc-soft:rgba(110,141,58,.16);--acc-line:rgba(110,141,58,.5);--acc-glow:rgba(110,141,58,.22);--acc-bg:rgba(12,26,8,.64)}
 .project[data-accent="aqua"]{--acc:#057E86;--acc-2:#5AE6E7;--acc-soft:rgba(5,126,134,.18);--acc-line:rgba(90,230,231,.44);--acc-glow:rgba(90,230,231,.20);--acc-bg:rgba(1,32,34,.66)}
 .project[data-accent="indigo"]{--acc:#6B5EB6;--acc-2:#D0CDF4;--acc-soft:rgba(107,94,182,.18);--acc-line:rgba(107,94,182,.52);--acc-glow:rgba(107,94,182,.24);--acc-bg:rgba(16,7,52,.68)}
+.project[data-accent="cherry"]{--acc:#B20727;--acc-2:#D4193C;--acc-soft:rgba(178,7,39,.16);--acc-line:rgba(178,7,39,.5);--acc-glow:rgba(178,7,39,.24);--acc-bg:rgba(35,0,6,.66)}
+.project[data-accent="glacier"]{--acc:#057E86;--acc-2:#5AE6E7;--acc-soft:rgba(5,126,134,.18);--acc-line:rgba(90,230,231,.44);--acc-glow:rgba(90,230,231,.20);--acc-bg:rgba(1,32,34,.66)}
 .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .project{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--acc-bg),rgba(5,2,22,.78));overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .project::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),var(--acc-glow),transparent 62%);opacity:0;transition:opacity .3s ease;pointer-events:none}
@@ -794,13 +796,13 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#A9A2E8 42%,
               <span class="project-index">01</span>
               <span class="project-flags"><span class="project-badge">SaaS</span><span class="project-metric">Demo pública · 125 testes</span></span>
             </div>
-            <p class="project-kicker">Pesquisa jurídica que entende português</p>
+            <p class="project-kicker">Biblioteca Jurídica e Jurimetria</p>
             <h3>Juris-Lab</h3>
-            <p class="project-text">Reúne decisões judiciais em um só lugar e encontra trechos parecidos com o caso que você está estudando. Você pesquisa em português, salva pastas, cria tags e volta depois sem perder o contexto.</p>
+            <p class="project-text">Biblioteca jurídica com busca semântica, organização de decisões e alertas de jurisprudência. Para advogados e departamentos jurídicos que precisam rastrear precedentes e analisar decisões em tempo real.</p>
             <p class="project-audience">Para escritórios de advocacia, departamentos jurídicos e estudantes de Direito.</p>
-            <ul class="tags project-tags"><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>SQLite</li><li>Vercel</li></ul>
+            <ul class="tags project-tags"><li>FastAPI</li><li>PostgreSQL</li><li>pgvector</li><li>NLP</li><li>Jurimetria</li><li>Automação</li></ul>
             <div class="project-links">
-              <a class="project-link" href="https://juris-lab-beryl.vercel.app">Testar demo <span aria-hidden="true">&#8599;</span></a>
+              <a class="project-link" href="https://juris-lab-beryl.vercel.app/">Testar demo <span aria-hidden="true">&#8599;</span></a>
               <a class="project-link muted" href="https://github.com/JNeves07/Juris-Lab">Código</a>
             </div>
           </div>
@@ -915,7 +917,7 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#A9A2E8 42%,
             </div>
           </div>
         </article>
-        <article class="project is-featured" data-accent="indigo" data-category="Plataformas" data-index="7">
+        <article class="project is-featured" data-accent="glacier" data-category="Plataformas" data-index="7">
           <div class="project-chrome" aria-hidden="true">
             <span class="chrome-dots"><i></i><i></i><i></i></span>
             <span class="chrome-url">TrilhaCerta</span>
@@ -926,11 +928,11 @@ h1 span{display:block;background:linear-gradient(100deg,var(--link),#A9A2E8 42%,
               <span class="project-index">07</span>
               <span class="project-flags"><span class="project-badge">SaaS</span><span class="project-metric">Demo online · 51 testes</span></span>
             </div>
-            <p class="project-kicker">Tutor adaptativo inclusivo</p>
+            <p class="project-kicker">Tutor Adaptativo Inclusivo</p>
             <h3>TrilhaCerta</h3>
-            <p class="project-text">Ajusta o que estudar com rastreamento BKT e como apresentar com preferências escolhidas pela pessoa, sem inferir diagnóstico. Funciona offline e por SMS, com jogo de missões, painel do professor e API FastAPI opcional.</p>
+            <p class="project-text">Tutor educacional adaptativo com rastreamento BKT, roteamento por incerteza e apresentação adaptada por preferências. Funciona offline, por SMS e API, sem inferir diagnóstico.</p>
             
-            <ul class="tags project-tags"><li>PWA</li><li>FastAPI</li><li>Offline</li><li>Acessibilidade</li></ul>
+            <ul class="tags project-tags"><li>FastAPI</li><li>BKT</li><li>EdTech</li><li>Inclusão</li><li>Offline</li><li>SMS</li></ul>
             <div class="project-links">
               <a class="project-link" href="https://jneves07.github.io/TrilhaCerta/">Ver produto <span aria-hidden="true">&#8599;</span></a>
               <a class="project-link muted" href="https://github.com/JNeves07/TrilhaCerta">Código</a>
