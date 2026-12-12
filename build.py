@@ -196,7 +196,7 @@ def validate_data(data: dict[str, Any]) -> list[str]:
         if not isinstance(item.get("featured"), bool):
             errors.append(f"{path}.featured deve ser booleano")
         accent = item.get("accent")
-        if accent is not None and accent not in {"indigo", "cherry", "toxic", "aqua"}:
+        if accent is not None and accent not in {"indigo", "cherry", "toxic", "aqua", "glacier"}:
             errors.append(f"{path}.accent deve ser indigo, cherry, toxic ou aqua")
         if "audience" in item and not _is_text(item.get("audience")):
             errors.append(f"{path}.audience deve ser um texto não vazio")
