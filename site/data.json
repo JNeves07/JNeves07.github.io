@@ -147,8 +147,8 @@
   "projects": [
     {
       "name": "Juris-Lab",
-      "kicker": "Pesquisa jurídica que entende português",
-      "description": "Reúne decisões judiciais em um só lugar e encontra trechos parecidos com o caso que você está estudando. Você pesquisa em português, salva pastas, cria tags e volta depois sem perder o contexto.",
+      "kicker": "Automação Jurídica e Jurimetria",
+      "description": "Busca, leitura e organização de decisões judiciais com busca semântica e alertas de jurisprudência. Plataforma para advogados e departamentos jurídicos que precisam de rastreamento de precedentes e análise de decisões em tempo real.",
       "url": "https://juris-lab-beryl.vercel.app",
       "repo_url": "https://github.com/JNeves07/Juris-Lab",
       "link_label": "Testar demo",
@@ -156,8 +156,9 @@
         "FastAPI",
         "PostgreSQL",
         "pgvector",
-        "SQLite",
-        "Vercel"
+        "NLP",
+        "Jurimetria",
+        "Automação"
       ],
       "metric": "Demo pública · 125 testes",
       "featured": true,
@@ -272,21 +273,23 @@
     },
     {
       "name": "TrilhaCerta",
-      "kicker": "Tutor adaptativo inclusivo",
-      "description": "Ajusta o que estudar com rastreamento BKT e como apresentar com preferências escolhidas pela pessoa, sem inferir diagnóstico. Funciona offline e por SMS, com jogo de missões, painel do professor e API FastAPI opcional.",
+      "kicker": "Tutor Adaptativo Inclusivo",
+      "description": "Tutor educacional adaptativo com rastreamento de conhecimento BKT, roteamento por incerteza e apresentação adaptada por preferências. Funciona offline, por SMS e API, sem inferir diagnóstico.",
       "url": "https://jneves07.github.io/TrilhaCerta/",
       "repo_url": "https://github.com/JNeves07/TrilhaCerta",
       "link_label": "Ver produto",
       "tags": [
-        "PWA",
         "FastAPI",
+        "BKT",
+        "EdTech",
+        "Inclusão",
         "Offline",
-        "Acessibilidade"
+        "SMS"
       ],
       "metric": "Demo online · 51 testes",
       "featured": true,
       "category": "Plataformas",
-      "accent": "indigo",
+      "accent": "glacier",
       "saas": true
     },
     {
