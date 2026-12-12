@@ -147,9 +147,9 @@
   "projects": [
     {
       "name": "Juris-Lab",
-      "kicker": "Automação Jurídica e Jurimetria",
-      "description": "Busca, leitura e organização de decisões judiciais com busca semântica e alertas de jurisprudência. Plataforma para advogados e departamentos jurídicos que precisam de rastreamento de precedentes e análise de decisões em tempo real.",
-      "url": "https://juris-lab-beryl.vercel.app",
+      "kicker": "Biblioteca Jurídica e Jurimetria",
+      "description": "Biblioteca jurídica com busca semântica, organização de decisões e alertas de jurisprudência. Para advogados e departamentos jurídicos que precisam rastrear precedentes e analisar decisões em tempo real.",
+      "url": "https://juris-lab-beryl.vercel.app/",
       "repo_url": "https://github.com/JNeves07/Juris-Lab",
       "link_label": "Testar demo",
       "tags": [
@@ -274,7 +274,7 @@
     {
       "name": "TrilhaCerta",
       "kicker": "Tutor Adaptativo Inclusivo",
-      "description": "Tutor educacional adaptativo com rastreamento de conhecimento BKT, roteamento por incerteza e apresentação adaptada por preferências. Funciona offline, por SMS e API, sem inferir diagnóstico.",
+      "description": "Tutor educacional adaptativo com rastreamento BKT, roteamento por incerteza e apresentação adaptada por preferências. Funciona offline, por SMS e API, sem inferir diagnóstico.",
       "url": "https://jneves07.github.io/TrilhaCerta/",
       "repo_url": "https://github.com/JNeves07/TrilhaCerta",
       "link_label": "Ver produto",
